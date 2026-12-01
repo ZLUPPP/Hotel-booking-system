@@ -1,6 +1,7 @@
 """End-to-end API tests against a dedicated, migrated PostgreSQL database."""
 import asyncio
 import os
+from urllib.parse import parse_qs, urlparse
 from uuid import uuid4
 import databases
 import httpx
@@ -126,7 +127,7 @@ async def test_concurrent_booking_and_room_access(api_env):
     assert (await reserve(client, headers['guest'], room, '2030-07-01','2030-07-02')).status_code == 404
 
 
-async def test_auth_and_admin_protection(api_env):
+async def test_auth_and_admin_protection(api_env, monkeypatch):
     client, db, ids, headers, room = api_env
     uid = uuid4()
     email = f'{uid}@example.com'
@@ -143,6 +144,40 @@ async def test_auth_and_admin_protection(api_env):
         login = await client.post('/api/v1/auth/login', json={'email':email,'password':body['password']})
         assert login.status_code == 200, login.text
         h = {'Authorization': f"Bearer {login.json()['access_token']}"}
+        details = {'display_name': 'Test Guest', 'phone': '+77001234567',
+                   'birth_date': '2000-01-02', 'citizenship': 'Kazakhstan',
+                   'gender': 'prefer-not', 'address': 'Almaty'}
+        profile = await client.patch('/api/v1/users/me', headers=h, json=details)
+        assert profile.status_code == 200, profile.text
+        assert profile.json()['display_name'] == 'Test Guest'
+        assert (await client.get('/api/v1/users/me', headers=h)).json()['address'] == 'Almaty'
+        assert (await client.patch('/api/v1/users/me', headers=h,
+                                   json={'birth_date': None, 'address': None})).status_code == 200
+        assert (await client.get('/api/v1/users/me', headers=h)).json()['birth_date'] is None
+
+        wrong_password = await client.post('/api/v1/auth/password/change', headers=h,
+            json={'current_password': 'WrongPass123', 'new_password': 'NewPass1234'})
+        assert wrong_password.status_code == 400
+        changed = await client.post('/api/v1/auth/password/change', headers=h,
+            json={'current_password': body['password'], 'new_password': 'NewPass1234'})
+        assert changed.status_code == 200, changed.text
+        assert (await client.post('/api/v1/auth/login', json={'email': email,
+            'password': body['password']})).status_code == 401
+        assert (await client.post('/api/v1/auth/login', json={'email': email,
+            'password': 'NewPass1234'})).status_code == 200
+
+        monkeypatch.setattr('backend.routers.auth.conf.app_env', 'development')
+        monkeypatch.setattr('backend.routers.auth.conf.smtp_host', None)
+        recovery = await client.post('/api/v1/auth/password/reset-request', json={'email': email})
+        assert recovery.status_code == 200
+        reset_token = parse_qs(urlparse(recovery.json()['reset_url']).query)['reset_token'][0]
+        reset = await client.post('/api/v1/auth/password/reset', json={
+            'token': reset_token, 'new_password': 'ResetPass1234'})
+        assert reset.status_code == 200, reset.text
+        assert (await client.post('/api/v1/auth/password/reset', json={
+            'token': reset_token, 'new_password': 'AnotherPass1234'})).status_code == 400
+        assert (await client.post('/api/v1/auth/login', json={'email': email,
+            'password': 'ResetPass1234'})).status_code == 200
         assert (await client.patch('/api/v1/users/me', headers=h, json={'role':'admin'})).status_code == 422
         assert (await client.get('/api/v1/users', headers=h)).status_code == 403
         await db.execute(Guests.update().where(Guests.c.email == email).values(is_active=False))

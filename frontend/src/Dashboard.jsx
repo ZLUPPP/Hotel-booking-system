@@ -37,9 +37,7 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
     try { return JSON.parse(localStorage.getItem('qonaq.travelers') || '[]'); } catch { return []; }
   });
   const [newsletter, setNewsletter] = useState(() => localStorage.getItem('qonaq.newsletter') === 'true');
-  const [profileExtras, setProfileExtras] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('qonaq.profile-details') || '{}'); } catch { return {}; }
-  });
+  const [passwordFormOpen, setPasswordFormOpen] = useState(false);
   const [personalizedOffers, setPersonalizedOffers] = useState(() => localStorage.getItem('qonaq.personalized-offers') === 'true');
   const [defaultGuests, setDefaultGuests] = useState(() => localStorage.getItem('qonaq.default-guests') || '2');
   const [myPayments, setMyPayments] = useState(null);
@@ -140,29 +138,43 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
         const form = event.currentTarget;
         const data = new FormData(form);
         const body = {full_name: data.get('full_name'), email: data.get('email')};
-        const extras = Object.fromEntries(['display_name', 'phone', 'birth_date', 'citizenship', 'gender', 'address'].map(field => [field, data.get(field)]));
+        for (const field of ['display_name', 'phone', 'birth_date', 'citizenship', 'gender', 'address']) {
+          const value = data.get(field);
+          body[field] = value || null;
+        }
         run(async () => {
           updateUser(await api('/users/me', {method: 'PATCH', body}));
-          setProfileExtras(extras);
-          localStorage.setItem('qonaq.profile-details', JSON.stringify(extras));
           setNotice('Профиль сохранён.');
         });
       }}>
         <div className="profile-personal-grid">
           <label>{translate('Имя и фамилия')}<input name="full_name" autoComplete="name" maxLength={200} required defaultValue={user.full_name}/></label>
-          <label>{translate('Отображаемое имя')}<input name="display_name" autoComplete="nickname" maxLength={80} defaultValue={profileExtras.display_name || ''} placeholder={translate('Как к вам обращаться')}/></label>
+          <label>{translate('Отображаемое имя')}<input name="display_name" autoComplete="nickname" maxLength={80} defaultValue={user.display_name || ''} placeholder={translate('Как к вам обращаться')}/></label>
           <label>{translate('Электронная почта')}<input name="email" autoComplete="email" type="email" maxLength={254} required defaultValue={user.email}/></label>
-          <label>{translate('Номер телефона')}<input name="phone" autoComplete="tel" type="tel" maxLength={32} defaultValue={profileExtras.phone || ''} placeholder="+7 …"/></label>
-          <label>{translate('Дата рождения')}<input name="birth_date" type="date" autoComplete="bday" defaultValue={profileExtras.birth_date || ''}/></label>
-          <label>{translate('Гражданство')}<input name="citizenship" autoComplete="country-name" maxLength={80} defaultValue={profileExtras.citizenship || ''} placeholder={translate('Например, Казахстан')}/></label>
-          <label>{translate('Пол')}<select name="gender" defaultValue={profileExtras.gender || ''}><option value="">{translate('Не указано')}</option><option value="female">{translate('Женский')}</option><option value="male">{translate('Мужской')}</option><option value="other">{translate('Другое')}</option><option value="prefer-not">{translate('Не хочу указывать')}</option></select></label>
-          <label className="profile-address-field">{translate('Адрес')}<input name="address" autoComplete="street-address" maxLength={240} defaultValue={profileExtras.address || ''} placeholder={translate('Город, улица, дом')}/></label>
+          <label>{translate('Номер телефона')}<input name="phone" autoComplete="tel" type="tel" maxLength={32} defaultValue={user.phone || ''} placeholder="+7 …"/></label>
+          <label>{translate('Дата рождения')}<input name="birth_date" type="date" autoComplete="bday" defaultValue={user.birth_date || ''}/></label>
+          <label>{translate('Гражданство')}<input name="citizenship" autoComplete="country-name" maxLength={80} defaultValue={user.citizenship || ''} placeholder={translate('Например, Казахстан')}/></label>
+          <label>{translate('Пол')}<select name="gender" defaultValue={user.gender || ''}><option value="">{translate('Не указано')}</option><option value="female">{translate('Женский')}</option><option value="male">{translate('Мужской')}</option><option value="other">{translate('Другое')}</option><option value="prefer-not">{translate('Не хочу указывать')}</option></select></label>
+          <label className="profile-address-field">{translate('Адрес')}<input name="address" autoComplete="street-address" maxLength={240} defaultValue={user.address || ''} placeholder={translate('Город, улица, дом')}/></label>
         </div>
-        <small>{translate('Дополнительные поля сохраняются в этом браузере. Имя и электронная почта сохраняются в аккаунте.')}</small>
+        <small>{translate('Личные данные сохраняются в аккаунте и доступны после входа с другого устройства.')}</small>
         <button className="primary" disabled={busy}><Icon name="check" size={17}/>{translate(busy ? 'Сохраняем…' : 'Сохранить изменения')}</button>
       </form></>;
     if (key === 'security') return <div className="account-data-list">
-      <div className="account-data-row"><strong>{translate('Пароль')}</strong><span>••••••••••</span><span className="account-row-note">{translate('Для входа используется пароль аккаунта.')}</span></div>
+      <div className="account-data-row"><strong>{translate('Пароль')}</strong><span>••••••••••</span><span className="account-row-note">{translate('Для входа используется пароль аккаунта.')}</span><button type="button" className="text-button" onClick={() => setPasswordFormOpen(value => !value)}>{translate(passwordFormOpen ? 'Отмена' : 'Изменить пароль')}</button></div>
+      {passwordFormOpen && <form className="account-form password-change-form" onSubmit={event => {
+        event.preventDefault(); const form = event.currentTarget; const data = new FormData(form);
+        if (data.get('new_password') !== data.get('confirm_password')) {setError('Новые пароли не совпадают.'); return;}
+        run(async () => {
+          await api('/auth/password/change', {method: 'POST', body: {current_password: data.get('current_password'), new_password: data.get('new_password')}});
+          form.reset(); setPasswordFormOpen(false); setNotice('Пароль успешно изменён.');
+        });
+      }}>
+        <label>{translate('Текущий пароль')}<input name="current_password" type="password" autoComplete="current-password" minLength={1} maxLength={128} required/></label>
+        <label>{translate('Новый пароль')}<input name="new_password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required/></label>
+        <label>{translate('Повторите новый пароль')}<input name="confirm_password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required/></label>
+        <button className="primary">{translate('Сохранить новый пароль')}</button>
+      </form>}
       <div className="account-data-row"><strong>{translate('Активный аккаунт')}</strong><span>{translate(roles[user.role] || 'Гость')}</span><span className="account-row-note">{translate('Вход выполнен на этом устройстве.')}</span><button type="button" className="text-button" onClick={onLogout}>{translate('Выйти')}</button></div>
       <div className="account-data-row"><strong>{translate('Ключи доступа и двухфакторная защита')}</strong><span>{translate('Не подключены')}</span><span className="account-row-note">{translate('В текущей версии сайта доступен вход по паролю.')}</span></div>
     </div>;
