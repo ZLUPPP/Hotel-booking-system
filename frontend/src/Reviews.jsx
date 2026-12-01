@@ -2,12 +2,13 @@ import React, {useEffect, useState} from 'react';
 import {api} from './api';
 import {detailsFor} from './roomDetails';
 import {count, Feedback, Icon, Modal} from './ui';
+import {currentLanguage, translate} from './i18n';
 import './reviews.css';
 
 const starPath = 'm12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1-4.4-4.3 6.1-.9Z';
 const ratingLabels = ['', 'Плохо', 'Так себе', 'Нормально', 'Хорошо', 'Отлично'];
 const reviewsLabel = number => count(number, 'отзыв', 'отзыва', 'отзывов');
-const dayLabel = value => new Date(value).toLocaleDateString('ru', {day: 'numeric', month: 'long', year: 'numeric'});
+const dayLabel = value => new Date(value).toLocaleDateString({ru:'ru-KZ',en:'en-US',kk:'kk-KZ'}[currentLanguage()], {day: 'numeric', month: 'long', year: 'numeric'});
 
 function Star({filled, size}) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24"
@@ -83,19 +84,19 @@ function RoomReviewsModal({room, onClose}) {
 
   useEffect(() => {load(0);}, []);
 
-  return <Modal title="Отзывы" onClose={onClose}>
-    <p className="dialog-type">{title} · номер {room.number}</p>
+  return <Modal title={translate('Отзывы')} onClose={onClose}>
+    <p className="dialog-type">{translate(title)} · {translate('номер')} {room.number}</p>
     {data.average != null && <div className="reviews-summary">
       <strong>{data.average.toFixed(1)}</strong>
       <div><Stars value={data.average} size={18}/><small>{reviewsLabel(data.total)}</small></div>
     </div>}
     <Feedback error={error}/>
-    {busy && !data.items.length && <p className="reviews-empty" role="status">Загружаем отзывы…</p>}
-    {!busy && !error && !data.items.length && <p className="reviews-empty">Пока нет отзывов. Они появятся после первых поездок гостей.</p>}
+    {busy && !data.items.length && <p className="reviews-empty" role="status">{translate('Загружаем отзывы…')}</p>}
+    {!busy && !error && !data.items.length && <p className="reviews-empty">{translate('Пока нет отзывов. Они появятся после первых поездок гостей.')}</p>}
     {data.items.length > 0 && <ul className="review-list">{data.items.map(item => <ReviewItem key={item.id} review={item}/>)}</ul>}
     {data.items.length > 0 && data.items.length < data.total &&
       <button type="button" className="secondary review-more" disabled={busy} onClick={() => load(data.items.length)}>
-        {busy ? 'Загружаем…' : 'Показать ещё'}
+        {translate(busy ? 'Загружаем…' : 'Показать ещё')}
       </button>}
   </Modal>;
 }
@@ -105,7 +106,7 @@ export function RoomRating({room}) {
   const rating = useRating(room.id);
   const [open, setOpen] = useState(false);
   if (rating === undefined) return null;
-  if (rating === null) return <p className="rating-line rating-none">Пока нет отзывов</p>;
+  if (rating === null) return <p className="rating-line rating-none">{translate('Пока нет отзывов')}</p>;
   return <>
     <button type="button" className="rating-line rating-link" onClick={() => setOpen(true)}
       aria-label={`Рейтинг ${rating.average.toFixed(1)} из 5, ${reviewsLabel(rating.count)}. Открыть отзывы`}>
@@ -146,11 +147,11 @@ export function ReviewFormModal({bookingId, roomType, roomNumber, review, onClos
     }
   }
 
-  return <Modal title={review ? 'Ваш отзыв' : 'Оставить отзыв'} onClose={onClose}>
-    <p className="dialog-type">{title} · номер {roomNumber}</p>
+  return <Modal title={translate(review ? 'Ваш отзыв' : 'Оставить отзыв')} onClose={onClose}>
+    <p className="dialog-type">{translate(title)} · {translate('номер')} {roomNumber}</p>
     <form className="review-form" onSubmit={submit}>
       <fieldset className="rating-input" onMouseLeave={() => setHover(0)}>
-        <legend>Ваша оценка</legend>
+        <legend>{translate('Ваша оценка')}</legend>
         <div className="rating-input-stars">
           {[1, 2, 3, 4, 5].map(number => <label key={number} onMouseEnter={() => setHover(number)}>
             <input type="radio" name="rating" value={number} checked={rating === number}
@@ -159,10 +160,10 @@ export function ReviewFormModal({bookingId, roomType, roomNumber, review, onClos
             <span className="review-sr">{number} из 5</span>
           </label>)}
         </div>
-        <p className="rating-hint" aria-live="polite">{ratingLabels[shown] || 'Нажмите на звезду'}</p>
+        <p className="rating-hint" aria-live="polite">{translate(ratingLabels[shown] || 'Нажмите на звезду')}</p>
       </fieldset>
       <label className="review-comment">Комментарий <small>(необязательно)</small>
-        <textarea value={comment} maxLength={1000} rows={4} placeholder="Что вам понравилось? Что можно улучшить?"
+        <textarea value={comment} maxLength={1000} rows={4} placeholder={translate('Что вам понравилось? Что можно улучшить?')}
           onChange={event => setComment(event.target.value)}/>
         <span className="review-counter">{comment.length} / 1000</span>
       </label>
@@ -188,20 +189,20 @@ export function MyReviews({onBookings}) {
   }, []);
 
   return <>
-    <p>Здесь собраны отзывы, которыми вы поделились после поездок.</p>
+    <p>{translate('Здесь собраны отзывы, которыми вы поделились после поездок.')}</p>
     <Feedback error={error}/>
-    {!items && !error && <p role="status">Загружаем отзывы…</p>}
+    {!items && !error && <p role="status">{translate('Загружаем отзывы…')}</p>}
     {items && !items.length && <div className="profile-empty-state"><Icon name="chat" size={25}/>
-      <strong>Пока нет опубликованных отзывов</strong>
-      <span>После завершённой поездки откройте «Мои бронирования» и нажмите «Оставить отзыв».</span></div>}
+      <strong>{translate('Пока нет опубликованных отзывов')}</strong>
+      <span>{translate('После завершённой поездки откройте «Мои бронирования» и нажмите «Оставить отзыв».')}</span></div>}
     {items && items.length > 0 && <div className="my-review-list">{items.map(item => <article className="my-review" key={item.id}>
-      <div className="review-head"><strong>{detailsFor({room_type: item.room_type})[0]} · номер {item.room_number}</strong>
+      <div className="review-head"><strong>{translate(detailsFor({room_type: item.room_type})[0])} · {translate('номер')} {item.room_number}</strong>
         <time dateTime={item.updated_at}>{dayLabel(item.updated_at)}</time></div>
       <Stars value={item.rating} size={16}/>
       {item.comment && <p>{item.comment}</p>}
-      <button type="button" className="text-button" onClick={() => setEditing(item)}>Изменить отзыв</button>
+      <button type="button" className="text-button" onClick={() => setEditing(item)}>{translate('Изменить отзыв')}</button>
     </article>)}</div>}
-    <button type="button" className="secondary" onClick={onBookings}>Перейти к поездкам <Icon name="arrow" size={17}/></button>
+    <button type="button" className="secondary" onClick={onBookings}>{translate('Перейти к поездкам')} <Icon name="arrow" size={17}/></button>
     {editing && <ReviewFormModal bookingId={editing.booking_id} roomType={editing.room_type}
       roomNumber={editing.room_number} review={editing} onClose={() => setEditing(null)}
       onSaved={saved => {

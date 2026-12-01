@@ -8,4 +8,7 @@ test('offers Russian, English and Kazakh and translates profile sections', () =>
   assert.equal(translate('Личные данные', 'kk'), 'Жеке деректер');
   assert.equal(translate('Конфиденциальность и управление данными', 'en'), 'Privacy and data management');
   assert.equal(translate('Мои отзывы', 'kk'), 'Пікірлерім');
+  assert.equal(translate('Оплата бронирования', 'en'), 'Booking payment');
+  assert.equal(translate('Категория номера', 'kk'), 'Бөлме санаты');
+  assert.equal(translate('Как рассчитывается стоимость?', 'en'), 'How is the price calculated?');
 });
