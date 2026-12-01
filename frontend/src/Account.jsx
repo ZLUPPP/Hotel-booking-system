@@ -55,7 +55,7 @@ export function Account({mode, switchMode, onSubmit, onForgotPassword, onResetPa
         <figcaption><Icon name="mark" size={30}/><span>Qonaq Hotel</span></figcaption>
       </figure>
       <div className="auth-content">
-        <a className="back-link" href="#top" onClick={returnHome}><Icon name="left" size={17}/> {translate('На главную')}</a>
+        {flow === 'auth' && <a className="back-link" href="#top" onClick={returnHome}><Icon name="left" size={17}/> {translate('На главную')}</a>}
         {flow === 'auth' ? <><div className="auth-modes" data-register={register} role="group" aria-label={translate('Действие с аккаунтом')}>
           <button type="button" disabled={pending} aria-pressed={!register} onClick={() => changeMode('login')}>{translate('Вход')}</button>
           <button type="button" disabled={pending} aria-pressed={register} onClick={() => changeMode('register')}>{translate('Регистрация')}</button>
@@ -97,13 +97,13 @@ export function Account({mode, switchMode, onSubmit, onForgotPassword, onResetPa
               {translate(pending ? 'Подождите…' : register ? 'Создать аккаунт' : 'Войти')}<Icon name="arrow" size={18}/>
             </button>
           </form>
-        </div></> : <div className="auth-mode-content">
+        </div></> : <div className="auth-mode-content auth-recovery-content">
           <button type="button" className="back-link recovery-back" onClick={() => {setFlow('auth'); setLocalError(''); setLocalNotice('');}}><Icon name="left" size={17}/>{translate('Вернуться ко входу')}</button>
           <h1>{translate(flow === 'forgot' ? 'Восстановление пароля' : 'Создайте новый пароль')}</h1>
           <p>{translate(flow === 'forgot' ? 'Укажите почту аккаунта — мы отправим ссылку для сброса пароля.' : 'Придумайте новый пароль длиной не менее 8 символов.')}</p>
           <Feedback error={localError} notice={localNotice}/>
-          {flow === 'forgot' ? <form className="account-form auth-form" onSubmit={submitRecovery}>
-            <label>{translate('Электронная почта')}<span className="auth-input"><Icon name="mail" size={18}/><input name="email" type="email" autoComplete="email" maxLength={254} value={email} onChange={event => setEmail(event.target.value)} required/></span></label>
+          {flow === 'forgot' ? <form className="account-form auth-form" onSubmit={submitRecovery} aria-busy={recoveryBusy}>
+            <label>{translate('Электронная почта')}<span className="auth-input"><Icon name="mail" size={18}/><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="name@example.com" value={email} onChange={event => setEmail(event.target.value)} required/></span></label>
             <button className="primary auth-submit" disabled={recoveryBusy}>{translate(recoveryBusy ? 'Подождите…' : 'Отправить ссылку')}</button>
             {resetLink && <a className="recovery-local-link" href={resetLink}>{translate('Открыть локальную ссылку восстановления')}</a>}
           </form> : <form className="account-form auth-form" onSubmit={submitRecovery}>
