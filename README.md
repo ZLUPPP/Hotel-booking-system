@@ -1,3 +1,43 @@
+# BIS End-term team
+
+| Item | Details |
+| --- | --- |
+| Lecture day and time | Friday, 09:00–12:00 |
+| Group number and name | BIS (official class group label not provided) |
+| Team number | 11 |
+| Project name | Hotel Booking System |
+| Public repository | https://github.com/ZLUPPP/Hotel-booking-system |
+
+| Student ID | GitHub username | Contribution |
+| --- | --- | --- |
+| 24B032001 | Not linked* | Payment modal and payment-flow integration |
+| 24B031884 | nazzekm | Requirements, site-wide language and currency, guest profile and password flows |
+| 24B031938 | Ospanali | Automated frontend tests and integration checks |
+| 24B031681 | anelbakytzhann | Reviews feature and guest/API integration |
+| 24B032008 | ZLUPPP | Architecture, authentication foundation, room/admin operations and Docker setup |
+
+\* Git history labels this author as `Yernazar`, but does not link those commits to a verified GitHub username yet. The official class group label was not supplied.
+
+## What the system does
+
+Qonaq Hotel is a hotel-booking web application. Guests can browse and search rooms, create and cancel bookings, use a simulated payment flow, review stays, save rooms, and manage profile details. Staff can manage rooms, users, bookings, occupancy, and reports. The interface supports Russian, English, and Kazakh and displays prices in KZT or USD.
+
+The four demo components are room and booking functions, multilingual UI, availability search, and the hotel admin panel. Payment is a classroom simulation; it does not charge real cards.
+
+## Project analysis and diagrams
+
+- [Aim, objectives, competitor analysis and SWOT](docs/ENDTERM_ANALYSIS.md)
+- [Use-case diagram](docs/diagrams/use-case.png)
+- [ER diagram](docs/diagrams/er-diagram.png)
+- [Deployment architecture](docs/diagrams/architecture.png)
+- [AI tool usage and verification](AI_USAGE.md)
+
+## Running the project
+
+Run locally with Docker Compose. Copy `.env.example` to `.env`, set a private `JWT_SECRET`, and run `docker compose up -d --build`. The frontend is at `http://localhost:5173` and the API docs are at `http://localhost:8000/docs`. See the setup section below for seed data, account creation, SMTP, and tests.
+
+---
+
 # Hotel Booking System
 
 FastAPI + PostgreSQL + SQLAlchemy Core + databases (asyncpg).
