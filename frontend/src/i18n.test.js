@@ -11,4 +11,8 @@ test('offers Russian, English and Kazakh and translates profile sections', () =>
   assert.equal(translate('Оплата бронирования', 'en'), 'Booking payment');
   assert.equal(translate('Категория номера', 'kk'), 'Бөлме санаты');
   assert.equal(translate('Как рассчитывается стоимость?', 'en'), 'How is the price calculated?');
+  assert.equal(translate('Забыли пароль?', 'en'), 'Forgot password?');
+  assert.equal(translate('Забыли пароль?', 'kk'), 'Құпиясөзді ұмыттыңыз ба?');
+  assert.equal(translate('Изменить пароль', 'en'), 'Change password');
+  assert.equal(translate('Изменить пароль', 'kk'), 'Құпиясөзді өзгерту');
 });

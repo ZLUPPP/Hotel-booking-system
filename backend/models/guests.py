@@ -29,6 +29,12 @@ Guests = sqlalchemy.Table(
         sqlalchemy.String(length=200),
         nullable=False,
     ),
+    sqlalchemy.Column('display_name', sqlalchemy.String(length=80), nullable=True),
+    sqlalchemy.Column('phone', sqlalchemy.String(length=32), nullable=True),
+    sqlalchemy.Column('birth_date', sqlalchemy.Date(), nullable=True),
+    sqlalchemy.Column('citizenship', sqlalchemy.String(length=80), nullable=True),
+    sqlalchemy.Column('gender', sqlalchemy.String(length=16), nullable=True),
+    sqlalchemy.Column('address', sqlalchemy.String(length=240), nullable=True),
     sqlalchemy.Column(
         'role',
         sqlalchemy.Enum('guest', 'receptionist', 'admin', name='user_role'),
