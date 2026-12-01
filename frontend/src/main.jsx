@@ -348,11 +348,11 @@ function App() {
   const page = searchResult?.page || catalog;
 
   return <>
-    <a className="skip-link" href="#main">К основному содержанию</a>
+    <a className="skip-link" href="#main">{translate('К основному содержанию')}</a>
     <header id="top" className="site-header">
       <div className="container header-inner">
         <Brand onClick={goHome}/>
-        <nav aria-label="Основная навигация">
+        <nav aria-label={translate('Основная навигация')}>
           <a href="#rooms" onClick={goHome}>{translate('Номера')}</a>
           <a href="#hotel" onClick={goHome}>{translate('Об отеле')}</a>
           {!user && <a href="#experiences" onClick={goHome}>{translate('Впечатления')}</a>}
@@ -393,7 +393,7 @@ function App() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-brand"><Brand onClick={goHome}/><span><Icon name="pin" size={17}/> {translate('Алматы, Казахстан')}</span></div>
-        <nav aria-label="Навигация в подвале">
+        <nav aria-label={translate('Навигация в подвале')}>
           <a href="#rooms" onClick={goHome}>{translate('Номера и люксы')}</a>
           <a href="#hotel" onClick={goHome}>{translate('Об отеле')}</a>
           <a href="#faq" onClick={goHome}>{translate('Частые вопросы')}</a>
