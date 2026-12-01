@@ -164,6 +164,10 @@ small { color: var(--muted); }
 .profile-personal-grid input, .profile-personal-grid select { width: 100%; min-width: 0; }
 .profile-address-field { grid-column: 1 / -1; }
 .profile-form > small { color: var(--muted); font-size: .8rem; line-height: 1.5; }
+.password-change-form { width: 100%; max-width: 420px; padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+.forgot-password-link { align-self: flex-end; min-height: 32px; font-size: .79rem; }
+.recovery-back { margin-bottom: 18px; border: 0; background: transparent; }
+.recovery-local-link { color: var(--wine); font-size: .86rem; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .privacy-switch { display: flex; align-items: center; gap: 8px; grid-column: 3; grid-row: 1 / span 2; justify-self: end; color: var(--wine); font-size: .82rem; font-weight: 700; }
 .privacy-switch input { width: 19px; height: 19px; accent-color: var(--wine); }
 .account-data-list { width: 100%; }

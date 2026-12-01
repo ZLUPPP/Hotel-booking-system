@@ -81,8 +81,9 @@ function App() {
     try { return JSON.parse(localStorage.getItem('qonaq.favorite-rooms') || '[]'); } catch { return []; }
   });
   const [user, setUser] = useState(null);
+  const [resetToken] = useState(() => new URLSearchParams(window.location.search).get('reset_token') || '');
   const [restoringSession, setRestoringSession] = useState(hasToken);
-  const [view, setView] = useState('home');
+  const [view, setView] = useState(() => resetToken ? 'auth' : 'home');
   const [mode, setMode] = useState('login');
   const [filters, setFilters] = useState({check_in: '', check_out: '', capacity: '2', room_type: '', min_price: '', max_price: ''});
   const [catalog, setCatalog] = useState(emptyPage);
@@ -348,11 +349,11 @@ function App() {
   const page = searchResult?.page || catalog;
 
   return <>
-    <a className="skip-link" href="#main">К основному содержанию</a>
+    <a className="skip-link" href="#main">{translate('К основному содержанию')}</a>
     <header id="top" className="site-header">
       <div className="container header-inner">
         <Brand onClick={goHome}/>
-        <nav aria-label="Основная навигация">
+        <nav aria-label={translate('Основная навигация')}>
           <a href="#rooms" onClick={goHome}>{translate('Номера')}</a>
           <a href="#hotel" onClick={goHome}>{translate('Об отеле')}</a>
           {!user && <a href="#experiences" onClick={goHome}>{translate('Впечатления')}</a>}
@@ -382,7 +383,9 @@ function App() {
         setCatalogError('');
       })}
       onPage={offset => run(() => searchResult ? find(searchResult.query, offset) : loadCatalog(offset))}/>}
-    {view === 'auth' && <Account mode={mode} draft={draft} pending={pending} error={error}
+    {view === 'auth' && <Account mode={mode} draft={draft} pending={pending} error={error} resetToken={resetToken}
+      onForgotPassword={email => api('/auth/password/reset-request', {method: 'POST', body: {email}})}
+      onResetPassword={body => api('/auth/password/reset', {method: 'POST', body})}
       returnHome={goHome} onSubmit={submitAccount} switchMode={next => {setMode(next); setError('');}}/>}
     {user && authorizedView === 'admin' && <Admin user={user} updateUser={setUser} goHome={goHome} attempts={attempts}
       onChanged={() => {setSearchResult(null); loadCatalog(0).catch(err => setCatalogError(err.message));}}/>}
@@ -393,7 +396,7 @@ function App() {
     <footer className="site-footer">
       <div className="container footer-inner">
         <div className="footer-brand"><Brand onClick={goHome}/><span><Icon name="pin" size={17}/> {translate('Алматы, Казахстан')}</span></div>
-        <nav aria-label="Навигация в подвале">
+        <nav aria-label={translate('Навигация в подвале')}>
           <a href="#rooms" onClick={goHome}>{translate('Номера и люксы')}</a>
           <a href="#hotel" onClick={goHome}>{translate('Об отеле')}</a>
           <a href="#faq" onClick={goHome}>{translate('Частые вопросы')}</a>

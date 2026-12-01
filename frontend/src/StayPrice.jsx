@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {api} from './api';
 import {roomSearchParams, stayQuery} from './roomSearch';
 import {count, money, stayLength, today} from './ui';
+import {translate} from './i18n';
 
 export function StayPrice({filters, preferredRoom}) {
   const [result, setResult] = useState(null);
@@ -33,14 +34,14 @@ export function StayPrice({filters, preferredRoom}) {
   const quote = result?.query === query ? result : null;
 
   return <div className="stay-price-preview" role="status" aria-atomic="true">
-    <div><strong>Стоимость проживания</strong>
+    <div><strong>{translate('Стоимость проживания')}</strong>
       {nights > 0 && <span>{count(nights, 'ночь', 'ночи', 'ночей')}</span>}</div>
-    {!query ? <p>{nights > 0 ? 'Проверьте даты и параметры поиска.' : 'Выберите даты заезда и выезда'}</p> :
-      !quote ? <p>Проверяем стоимость…</p> :
-      quote.error ? <p>Не удалось проверить стоимость. Попробуйте выполнить поиск.</p> :
-      quote.prices.length === 0 ? <p>Нет свободных номеров по этим условиям.</p> :
+    {!query ? <p>{translate(nights > 0 ? 'Проверьте даты и параметры поиска.' : 'Выберите даты заезда и выезда')}</p> :
+      !quote ? <p>{translate('Проверяем стоимость…')}</p> :
+      quote.error ? <p>{translate('Не удалось проверить стоимость. Попробуйте выполнить поиск.')}</p> :
+      quote.prices.length === 0 ? <p>{translate('Нет свободных номеров по этим условиям.')}</p> :
       quote.prices.map(({total_amount, currency}) => <p className="stay-price-amount" key={currency}>
-        {!preferredRoom && 'от '}{money(total_amount, currency)}
+        {!preferredRoom && `${translate('от')} `}{money(total_amount, currency)}
       </p>)}
   </div>;
 }

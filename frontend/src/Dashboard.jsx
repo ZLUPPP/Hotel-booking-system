@@ -37,9 +37,7 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
     try { return JSON.parse(localStorage.getItem('qonaq.travelers') || '[]'); } catch { return []; }
   });
   const [newsletter, setNewsletter] = useState(() => localStorage.getItem('qonaq.newsletter') === 'true');
-  const [profileExtras, setProfileExtras] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('qonaq.profile-details') || '{}'); } catch { return {}; }
-  });
+  const [passwordFormOpen, setPasswordFormOpen] = useState(false);
   const [personalizedOffers, setPersonalizedOffers] = useState(() => localStorage.getItem('qonaq.personalized-offers') === 'true');
   const [defaultGuests, setDefaultGuests] = useState(() => localStorage.getItem('qonaq.default-guests') || '2');
   const [myPayments, setMyPayments] = useState(null);
@@ -113,7 +111,7 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
   };
 
   function profilePanelContent(key) {
-    if (key === 'trips') return <><p>Проверяйте даты проживания, статус брони и историю оплаты в одном месте.</p><button type="button" className="primary" onClick={onBookings}>Открыть мои бронирования <Icon name="arrow" size={17}/></button></>;
+    if (key === 'trips') return <><p>{translate('Проверяйте даты проживания, статус брони и историю оплаты в одном месте.')}</p><button type="button" className="primary" onClick={onBookings}>{translate('Открыть мои бронирования')} <Icon name="arrow" size={17}/></button></>;
     if (key === 'favorites') {
       // Показываем только сохранённые номера, а не весь каталог.
       const favoriteRooms = profileRooms.filter(room => favoriteIds.includes(room.id));
@@ -134,43 +132,57 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
       </>;
     }
     if (key === 'reviews') return <MyReviews onBookings={onBookings}/>;
-    if (key === 'personal') return <><p>Контактная информация для ваших бронирований.</p>
+    if (key === 'personal') return <><p>{translate('Контактная информация для ваших бронирований.')}</p>
       <form id="profile-details" className="account-form profile-form" onSubmit={event => {
         event.preventDefault();
         const form = event.currentTarget;
         const data = new FormData(form);
         const body = {full_name: data.get('full_name'), email: data.get('email')};
-        const extras = Object.fromEntries(['display_name', 'phone', 'birth_date', 'citizenship', 'gender', 'address'].map(field => [field, data.get(field)]));
+        for (const field of ['display_name', 'phone', 'birth_date', 'citizenship', 'gender', 'address']) {
+          const value = data.get(field);
+          body[field] = value || null;
+        }
         run(async () => {
           updateUser(await api('/users/me', {method: 'PATCH', body}));
-          setProfileExtras(extras);
-          localStorage.setItem('qonaq.profile-details', JSON.stringify(extras));
           setNotice('Профиль сохранён.');
         });
       }}>
         <div className="profile-personal-grid">
-          <label>Имя и фамилия<input name="full_name" autoComplete="name" maxLength={200} required defaultValue={user.full_name}/></label>
-          <label>Отображаемое имя<input name="display_name" autoComplete="nickname" maxLength={80} defaultValue={profileExtras.display_name || ''} placeholder="Как к вам обращаться"/></label>
-          <label>Электронная почта<input name="email" autoComplete="email" type="email" maxLength={254} required defaultValue={user.email}/></label>
-          <label>Номер телефона<input name="phone" autoComplete="tel" type="tel" maxLength={32} defaultValue={profileExtras.phone || ''} placeholder="+7 …"/></label>
-          <label>Дата рождения<input name="birth_date" type="date" autoComplete="bday" defaultValue={profileExtras.birth_date || ''}/></label>
-          <label>Гражданство<input name="citizenship" autoComplete="country-name" maxLength={80} defaultValue={profileExtras.citizenship || ''} placeholder="Например, Казахстан"/></label>
-          <label>Пол<select name="gender" defaultValue={profileExtras.gender || ''}><option value="">Не указано</option><option value="female">Женский</option><option value="male">Мужской</option><option value="other">Другое</option><option value="prefer-not">Не хочу указывать</option></select></label>
-          <label className="profile-address-field">Адрес<input name="address" autoComplete="street-address" maxLength={240} defaultValue={profileExtras.address || ''} placeholder="Город, улица, дом"/></label>
+          <label>{translate('Имя и фамилия')}<input name="full_name" autoComplete="name" maxLength={200} required defaultValue={user.full_name}/></label>
+          <label>{translate('Отображаемое имя')}<input name="display_name" autoComplete="nickname" maxLength={80} defaultValue={user.display_name || ''} placeholder={translate('Как к вам обращаться')}/></label>
+          <label>{translate('Электронная почта')}<input name="email" autoComplete="email" type="email" maxLength={254} required defaultValue={user.email}/></label>
+          <label>{translate('Номер телефона')}<input name="phone" autoComplete="tel" type="tel" maxLength={32} defaultValue={user.phone || ''} placeholder="+7 …"/></label>
+          <label>{translate('Дата рождения')}<input name="birth_date" type="date" autoComplete="bday" defaultValue={user.birth_date || ''}/></label>
+          <label>{translate('Гражданство')}<input name="citizenship" autoComplete="country-name" maxLength={80} defaultValue={user.citizenship || ''} placeholder={translate('Например, Казахстан')}/></label>
+          <label>{translate('Пол')}<select name="gender" defaultValue={user.gender || ''}><option value="">{translate('Не указано')}</option><option value="female">{translate('Женский')}</option><option value="male">{translate('Мужской')}</option><option value="other">{translate('Другое')}</option><option value="prefer-not">{translate('Не хочу указывать')}</option></select></label>
+          <label className="profile-address-field">{translate('Адрес')}<input name="address" autoComplete="street-address" maxLength={240} defaultValue={user.address || ''} placeholder={translate('Город, улица, дом')}/></label>
         </div>
-        <small>Дополнительные поля сохраняются в этом браузере. Имя и электронная почта сохраняются в аккаунте.</small>
-        <button className="primary" disabled={busy}><Icon name="check" size={17}/>{busy ? 'Сохраняем…' : 'Сохранить изменения'}</button>
+        <small>{translate('Личные данные сохраняются в аккаунте и доступны после входа с другого устройства.')}</small>
+        <button className="primary" disabled={busy}><Icon name="check" size={17}/>{translate(busy ? 'Сохраняем…' : 'Сохранить изменения')}</button>
       </form></>;
     if (key === 'security') return <div className="account-data-list">
-      <div className="account-data-row"><strong>Пароль</strong><span>••••••••••</span><span className="account-row-note">Для входа используется пароль аккаунта.</span></div>
-      <div className="account-data-row"><strong>Активный аккаунт</strong><span>{roles[user.role] || 'Гость'}</span><span className="account-row-note">Вход выполнен на этом устройстве.</span><button type="button" className="text-button" onClick={onLogout}>Выйти</button></div>
-      <div className="account-data-row"><strong>Ключи доступа и двухфакторная защита</strong><span>Не подключены</span><span className="account-row-note">В текущей версии сайта доступен вход по паролю.</span></div>
+      <div className="account-data-row"><strong>{translate('Пароль')}</strong><span>••••••••••</span><span className="account-row-note">{translate('Для входа используется пароль аккаунта.')}</span><button type="button" className="text-button" onClick={() => setPasswordFormOpen(value => !value)}>{translate(passwordFormOpen ? 'Отмена' : 'Изменить пароль')}</button></div>
+      {passwordFormOpen && <form className="account-form password-change-form" onSubmit={event => {
+        event.preventDefault(); const form = event.currentTarget; const data = new FormData(form);
+        if (data.get('new_password') !== data.get('confirm_password')) {setError('Новые пароли не совпадают.'); return;}
+        run(async () => {
+          await api('/auth/password/change', {method: 'POST', body: {current_password: data.get('current_password'), new_password: data.get('new_password')}});
+          form.reset(); setPasswordFormOpen(false); setNotice('Пароль успешно изменён.');
+        });
+      }}>
+        <label>{translate('Текущий пароль')}<input name="current_password" type="password" autoComplete="current-password" minLength={1} maxLength={128} required/></label>
+        <label>{translate('Новый пароль')}<input name="new_password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required/></label>
+        <label>{translate('Повторите новый пароль')}<input name="confirm_password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required/></label>
+        <button className="primary">{translate('Сохранить новый пароль')}</button>
+      </form>}
+      <div className="account-data-row"><strong>{translate('Активный аккаунт')}</strong><span>{translate(roles[user.role] || 'Гость')}</span><span className="account-row-note">{translate('Вход выполнен на этом устройстве.')}</span><button type="button" className="text-button" onClick={onLogout}>{translate('Выйти')}</button></div>
+      <div className="account-data-row"><strong>{translate('Ключи доступа и двухфакторная защита')}</strong><span>{translate('Не подключены')}</span><span className="account-row-note">{translate('В текущей версии сайта доступен вход по паролю.')}</span></div>
     </div>;
-    if (key === 'travelers') return <><p>Добавьте данные спутников, чтобы они были под рукой при планировании поездки.</p>
+    if (key === 'travelers') return <><p>{translate('Добавьте данные спутников, чтобы они были под рукой при планировании поездки.')}</p>
       <form className="traveler-add-form" onSubmit={event => {event.preventDefault(); const form = event.currentTarget; const data = new FormData(form); const name = String(data.get('traveler') || '').trim(); if (name) {updateTravelers([...travelers, {id: crypto.randomUUID(), name}]); form.reset();}}}>
-        <label>Имя путешественника<input name="traveler" autoComplete="off" maxLength={120} placeholder="Имя и фамилия" required/></label><button className="primary"><Icon name="plus" size={17}/>Добавить</button></form>
-      {travelers.length > 0 && <div className="traveler-list">{travelers.map(person => <div className="profile-detail-row" key={person.id}><strong>{person.name}</strong><button type="button" className="text-button" onClick={() => updateTravelers(travelers.filter(item => item.id !== person.id))}>Удалить</button></div>)}</div>}
-      <small>Список хранится в этом браузере.</small></>;
+        <label>{translate('Имя путешественника')}<input name="traveler" autoComplete="off" maxLength={120} placeholder={translate('Имя и фамилия')} required/></label><button className="primary"><Icon name="plus" size={17}/>{translate('Добавить')}</button></form>
+      {travelers.length > 0 && <div className="traveler-list">{travelers.map(person => <div className="profile-detail-row" key={person.id}><strong>{person.name}</strong><button type="button" className="text-button" onClick={() => updateTravelers(travelers.filter(item => item.id !== person.id))}>{translate('Удалить')}</button></div>)}</div>}
+      <small>{translate('Список хранится в этом браузере.')}</small></>;
     if (key === 'preferences') return <div className="account-data-list">
       <div className="account-data-row"><strong>{translate('Гостей по умолчанию')}</strong><span><select aria-label={translate('Гостей по умолчанию')} value={defaultGuests} onChange={event => {setDefaultGuests(event.target.value); localStorage.setItem('qonaq.default-guests', event.target.value);}}>{[1,2,3,4,5,6].map(value => <option key={value} value={value}>{value} {translate(value === 1 ? 'гость' : 'гостя')}</option>)}</select></span><span className="account-row-note">{translate('Сохраняется в этом браузере.')}</span></div>
       <div className="account-data-row"><strong>{translate('Отображать цены в')}</strong><span><select aria-label={translate('Отображать цены в')} value={currencyPreference()} disabled={!exchangeRate} onChange={event => {setDisplayCurrency(event.target.value); onDisplaySettingsChange?.();}}><option value="KZT">{translate('Тенге (KZT)')}</option><option value="USD">{translate('Доллары США (USD)')}</option></select></span><span className="account-row-note">{translate('При выборе USD стоимость брони и оплаты не меняется — пересчитывается только отображение.')}</span></div>
@@ -190,21 +202,21 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
       </article>)}</div>}
     </div>;
     if (key === 'privacy') return <div className="account-data-list">
-      <div className="account-data-row"><strong>Персональные предложения</strong><span>{personalizedOffers ? 'Включены' : 'Отключены'}</span><span className="account-row-note">Разрешить использовать историю поиска и бронирований для более подходящих предложений.</span><label className="privacy-switch"><input type="checkbox" checked={personalizedOffers} onChange={event => {setPersonalizedOffers(event.target.checked); localStorage.setItem('qonaq.personalized-offers', String(event.target.checked));}}/><span>{personalizedOffers ? 'Включено' : 'Выключено'}</span></label></div>
-      <div className="account-data-row"><strong>Рассылка</strong><span>{newsletter ? 'Включена' : 'Отключена'}</span><span className="account-row-note">Новости отеля и специальные предложения на вашу почту.</span><button type="button" className="text-button" onClick={() => {const next = !newsletter; setNewsletter(next); localStorage.setItem('qonaq.newsletter', String(next));}}>Изменить</button></div>
-      <div className="account-data-row"><strong>Данные аккаунта</strong><span>Профиль и сведения о бронированиях</span><span className="account-row-note">Скачайте копию данных, связанных с вашим аккаунтом.</span><button type="button" className="secondary" onClick={async () => {
+      <div className="account-data-row"><strong>{translate('Персональные предложения')}</strong><span>{translate(personalizedOffers ? 'Включены' : 'Отключены')}</span><span className="account-row-note">{translate('Разрешить использовать историю поиска и бронирований для более подходящих предложений.')}</span><label className="privacy-switch"><input type="checkbox" checked={personalizedOffers} onChange={event => {setPersonalizedOffers(event.target.checked); localStorage.setItem('qonaq.personalized-offers', String(event.target.checked));}}/><span>{translate(personalizedOffers ? 'Включено' : 'Выключено')}</span></label></div>
+      <div className="account-data-row"><strong>{translate('Рассылка')}</strong><span>{translate(newsletter ? 'Включена' : 'Отключена')}</span><span className="account-row-note">{translate('Новости отеля и специальные предложения на вашу почту.')}</span><button type="button" className="text-button" onClick={() => {const next = !newsletter; setNewsletter(next); localStorage.setItem('qonaq.newsletter', String(next));}}>{translate('Изменить')}</button></div>
+      <div className="account-data-row"><strong>{translate('Данные аккаунта')}</strong><span>{translate('Профиль и сведения о бронированиях')}</span><span className="account-row-note">{translate('Скачайте копию данных, связанных с вашим аккаунтом.')}</span><button type="button" className="secondary" onClick={async () => {
         try {
           const [profile, bookings] = await Promise.all([api('/users/me'), api('/bookings?limit=100&offset=0')]);
           const blob = new Blob([JSON.stringify({profile, bookings: bookings.items}, null, 2)], {type: 'application/json'});
           const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'qonaq-account-data.json'; link.click(); URL.revokeObjectURL(url);
         } catch (err) { setError(err.message); }
-      }}>Скачать данные</button></div>
-      <div className="account-data-row"><strong>Управление данными</strong><span>Запрос копии доступен</span><span className="account-row-note">Пока можно скачать данные аккаунта. Удаление профиля через сайт ещё не подключено.</span></div>
+      }}>{translate('Скачать данные')}</button></div>
+      <div className="account-data-row"><strong>{translate('Управление данными')}</strong><span>{translate('Запрос копии доступен')}</span><span className="account-row-note">{translate('Пока можно скачать данные аккаунта. Удаление профиля через сайт ещё не подключено.')}</span></div>
     </div>;
-    return <><p>Выберите, получать ли новости отеля и специальные предложения на эту почту.</p>
+    return <><p>{translate('Выберите, получать ли новости отеля и специальные предложения на эту почту.')}</p>
       <label className="profile-newsletter-toggle"><input type="checkbox" checked={newsletter} onChange={event => {setNewsletter(event.target.checked); localStorage.setItem('qonaq.newsletter', String(event.target.checked));}}/>
-        <span><strong>Новости и предложения Qonaq</strong><small>{newsletter ? 'Рассылка включена' : 'Рассылка отключена'}</small></span></label>
-      <small>Настройка сохраняется в этом браузере.</small></>;
+        <span><strong>{translate('Новости и предложения Qonaq')}</strong><small>{translate(newsletter ? 'Рассылка включена' : 'Рассылка отключена')}</small></span></label>
+      <small>{translate('Настройка сохраняется в этом браузере.')}</small></>;
   }
 
   function profileRow(key, label, icon) {
@@ -321,10 +333,10 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
           <div className="profile-panel-content">{profilePanelContent(profilePanel)}</div>
         </section>
       </div>
-    </> : <><h1>{titles[view]}</h1>
+    </> : <><h1>{translate(titles[view])}</h1>
     <Feedback error={error} notice={notice}/>
     <div className="stack">
-      {busy && page.items.length === 0 && <p role="status">Загрузка…</p>}
+      {busy && page.items.length === 0 && <p role="status">{translate('Загрузка…')}</p>}
       {view === 'bookings' && page.items.map(booking => <div key={booking.id}>
         <BookingCard booking={booking} user={user} busy={busy} history={history[booking.id]}
           review={reviews[booking.id]} onReview={() => setReviewTarget(booking)}
@@ -339,14 +351,14 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
             });
           }}/>
         {cancelId === booking.id && <div className="panel cancel-confirm">
-          <p>Отменить бронирование на эти даты?</p>
+          <p>{translate('Отменить бронирование на эти даты?')}</p>
           <button disabled={busy} onClick={() => run(async () => {
             await api(`/bookings/${booking.id}/cancel`, {method: 'POST'});
             setCancelId(null);
             setNotice('Бронь отменена.');
             await load(page.offset);
-          })}>Подтвердить отмену</button>
-          <button disabled={busy} onClick={() => setCancelId(null)}>Оставить бронь</button>
+          })}>{translate('Подтвердить отмену')}</button>
+          <button disabled={busy} onClick={() => setCancelId(null)}>{translate('Оставить бронь')}</button>
         </div>}
       </div>)}
       {view === 'users' && page.items.map(entry => <UserEditor key={entry.id} user={entry} busy={busy} save={body => run(async () => {

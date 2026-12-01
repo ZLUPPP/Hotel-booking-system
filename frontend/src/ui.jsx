@@ -76,8 +76,8 @@ export function Brand({onClick}) {
 }
 
 export function Feedback({error, notice}) {
-  return <>{error && <p className="alert" role="alert">{error}</p>}
-    {notice && <p className="notice" role="status"><Icon name="check" size={17}/>{notice}</p>}</>;
+  return <>{error && <p className="alert" role="alert">{translate(error)}</p>}
+    {notice && <p className="notice" role="status"><Icon name="check" size={17}/>{translate(notice)}</p>}</>;
 }
 
 export function Modal({title, onClose, className = '', children}) {

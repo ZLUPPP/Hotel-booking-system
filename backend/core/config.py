@@ -16,6 +16,13 @@ class Settings(BaseSettings):
     refresh_token_days: int = Field(default=7, ge=1, le=90)
     cors_origins: list[str] = ["http://localhost:5173"]
     log_level: str = "INFO"
+    app_env: str = "production"
+    frontend_url: str = "http://localhost:5173"
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_user: str | None = None
+    smtp_password: str | None = None
+    smtp_from: str = "Qonaq Hotel <no-reply@localhost>"
 
     @field_validator("jwt_secret")
     @classmethod

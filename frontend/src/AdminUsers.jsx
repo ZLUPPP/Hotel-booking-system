@@ -2,6 +2,7 @@ import {Select} from './Select';
 import React, {useEffect, useRef, useState} from 'react';
 import {api} from './api';
 import {Feedback, Icon} from './ui';
+import {translate} from './i18n';
 
 const roles = {guest: 'Гость', receptionist: 'Сотрудник стойки', admin: 'Администратор'};
 const limit = 12;
@@ -34,17 +35,17 @@ function UserForm({entry, currentUser, onSaved, onCancel}) {
   }
 
   return <section className="admin-editor" aria-labelledby="user-form-title">
-    <div className="admin-section-heading"><div><span className="section-kicker">ДОСТУП К ОТЕЛЮ</span><h2 id="user-form-title">{entry.full_name}</h2><p>{entry.email}</p></div><button onClick={onCancel} disabled={busy}>Закрыть</button></div>
+    <div className="admin-section-heading"><div><span className="section-kicker">{translate('ДОСТУП К ОТЕЛЮ')}</span><h2 id="user-form-title">{entry.full_name}</h2><p>{entry.email}</p></div><button onClick={onCancel} disabled={busy}>{translate('Закрыть')}</button></div>
     <form className="admin-room-form" onSubmit={submit}>
-      <fieldset disabled={busy || isSelf}><legend>Права пользователя</legend><p>Роль определяет доступ к бронированиям и управлению отелем.</p>
-        <div className="admin-form-grid"><label>Роль<Select autoFocus name="role" value={role} onChange={event => setRole(event.target.value)}>{Object.entries(roles).map(([value, label]) => <option value={value} key={value}>{label}</option>)}</Select></label></div>
-        <p className="admin-role-description">{role === 'admin' ? 'Управление номерами, пользователями и всеми бронированиями.' : role === 'receptionist' ? 'Просмотр всех бронирований, отмена броней и история платежей.' : 'Бронирование номеров и управление собственными бронями.'}</p>
-        <label className="check"><input type="checkbox" name="active" checked={active} onChange={event => setActive(event.target.checked)}/>Аккаунт активен</label>
-        {!active && <p className="admin-role-description">Пользователь не сможет войти или выполнять действия в аккаунте. История бронирований сохранится.</p>}
+      <fieldset disabled={busy || isSelf}><legend>{translate('Права пользователя')}</legend><p>{translate('Роль определяет доступ к бронированиям и управлению отелем.')}</p>
+        <div className="admin-form-grid"><label>{translate('Роль')}<Select autoFocus name="role" value={role} onChange={event => setRole(event.target.value)}>{Object.entries(roles).map(([value, label]) => <option value={value} key={value}>{translate(label)}</option>)}</Select></label></div>
+        <p className="admin-role-description">{translate(role === 'admin' ? 'Управление номерами, пользователями и всеми бронированиями.' : role === 'receptionist' ? 'Просмотр всех бронирований, отмена броней и история платежей.' : 'Бронирование номеров и управление собственными бронями.')}</p>
+        <label className="check"><input type="checkbox" name="active" checked={active} onChange={event => setActive(event.target.checked)}/>{translate('Аккаунт активен')}</label>
+        {!active && <p className="admin-role-description">{translate('Пользователь не сможет войти или выполнять действия в аккаунте. История бронирований сохранится.')}</p>}
       </fieldset>
-      {isSelf && <p className="notice">Вы вошли под этим аккаунтом. Изменение собственной роли и отключение доступа недоступны.</p>}
+      {isSelf && <p className="notice">{translate('Вы вошли под этим аккаунтом. Изменение собственной роли и отключение доступа недоступны.')}</p>}
       <Feedback error={error}/>
-      <div className="admin-form-actions"><span><Icon name="lock" size={16}/>Изменения применятся сразу</span><button type="submit" className="primary" disabled={busy || !changed || isSelf}>{busy ? 'Сохраняем…' : 'Сохранить изменения'}</button></div>
+      <div className="admin-form-actions"><span><Icon name="lock" size={16}/>{translate('Изменения применятся сразу')}</span><button type="submit" className="primary" disabled={busy || !changed || isSelf}>{translate(busy ? 'Сохраняем…' : 'Сохранить изменения')}</button></div>
     </form>
   </section>;
 }
@@ -90,7 +91,7 @@ export function AdminUsers({user}) {
   }
 
   return <>
-    <div className="admin-page-heading"><div><span className="section-kicker">КОМАНДА И ГОСТИ</span><h1>Пользователи</h1><p>Доступ к отелю начинается с нужной роли.</p></div><span className="admin-badge"><Icon name="lock" size={15}/>Только для администратора</span></div>
+    <div className="admin-page-heading"><div><span className="section-kicker">{translate('КОМАНДА И ГОСТИ')}</span><h1>{translate('Пользователи')}</h1><p>{translate('Доступ к отелю начинается с нужной роли.')}</p></div><span className="admin-badge"><Icon name="lock" size={15}/>{translate('Только для администратора')}</span></div>
     <Feedback notice={notice}/>
     {editor ? <UserForm key={editor.id} entry={editor} currentUser={user} onCancel={() => setEditor(null)} onSaved={updated => {
       setEditor(null);
@@ -98,20 +99,20 @@ export function AdminUsers({user}) {
       setLoading(true);
       setRevision(value => value + 1);
     }}/> : <section className="admin-inventory" aria-labelledby="users-title" aria-busy={loading}>
-      <div className="admin-inventory-heading"><h2 id="users-title">Аккаунты <span>{loading ? '…' : error ? '—' : page.total}</span></h2><span>Гости и сотрудники Qonaq</span></div>
+      <div className="admin-inventory-heading"><h2 id="users-title">{translate('Аккаунты')} <span>{loading ? '…' : error ? '—' : page.total}</span></h2><span>{translate('Гости и сотрудники Qonaq')}</span></div>
       <div className="admin-toolbar">
-        <label className="admin-search"><Icon name="search" size={19}/><input aria-label="Поиск пользователей" placeholder="Имя или электронная почта" maxLength={100} value={query.search} onChange={event => filter('search', event.target.value)}/></label>
-        <label><span className="sr-only">Роль пользователя</span><Select value={query.role} onChange={event => filter('role', event.target.value)}><option value="">Все роли</option>{Object.entries(roles).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</Select></label>
-        <label><span className="sr-only">Статус аккаунта</span><Select value={query.active} onChange={event => filter('active', event.target.value)}><option value="">Все статусы</option><option value="true">Активные</option><option value="false">Отключённые</option></Select></label>
+        <label className="admin-search"><Icon name="search" size={19}/><input aria-label={translate('Поиск пользователей')} placeholder={translate('Имя или электронная почта')} maxLength={100} value={query.search} onChange={event => filter('search', event.target.value)}/></label>
+        <label><span className="sr-only">{translate('Роль пользователя')}</span><Select value={query.role} onChange={event => filter('role', event.target.value)}><option value="">{translate('Все роли')}</option>{Object.entries(roles).map(([value, label]) => <option key={value} value={value}>{translate(label)}</option>)}</Select></label>
+        <label><span className="sr-only">{translate('Статус аккаунта')}</span><Select value={query.active} onChange={event => filter('active', event.target.value)}><option value="">{translate('Все статусы')}</option><option value="true">{translate('Активные')}</option><option value="false">{translate('Отключённые')}</option></Select></label>
       </div>
-      {loading ? <div className="admin-empty" role="status">Загружаем пользователей…</div> : error ? <div className="admin-empty"><Feedback error={error}/><button onClick={() => setRevision(value => value + 1)}>Попробовать снова</button></div> : page.items.length ? <>
-        <div className="admin-table-wrap"><table className="admin-table admin-users-table"><thead><tr><th scope="col">Пользователь</th><th scope="col">Роль</th><th scope="col">Статус</th><th scope="col"><span className="sr-only">Действия</span></th></tr></thead><tbody>{page.items.map(entry => <tr key={entry.id}>
+      {loading ? <div className="admin-empty" role="status">{translate('Загружаем пользователей…')}</div> : error ? <div className="admin-empty"><Feedback error={error}/><button onClick={() => setRevision(value => value + 1)}>{translate('Попробовать снова')}</button></div> : page.items.length ? <>
+        <div className="admin-table-wrap"><table className="admin-table admin-users-table"><thead><tr><th scope="col">{translate('Пользователь')}</th><th scope="col">{translate('Роль')}</th><th scope="col">{translate('Статус')}</th><th scope="col"><span className="sr-only">{translate('Действия')}</span></th></tr></thead><tbody>{page.items.map(entry => <tr key={entry.id}>
           <td><div className="admin-user-cell"><span className="admin-avatar" aria-hidden="true">{entry.full_name.trim().slice(0, 1).toLocaleUpperCase('ru')}</span><div><strong>{entry.full_name}{entry.id === user.id && <small> · Вы</small>}</strong><span>{entry.email}</span></div></div></td>
-          <td>{roles[entry.role] || entry.role}</td><td><span className={`admin-badge ${entry.is_active ? '' : 'is-hidden'}`}><Icon name={entry.is_active ? 'check' : 'lock'} size={14}/>{entry.is_active ? 'Активен' : 'Отключён'}</span></td>
-          <td><button className="icon-button" aria-label={`Изменить права: ${entry.full_name}`} onClick={() => {setNotice(''); setEditor(entry);}}><Icon name="edit" size={18}/></button></td>
+          <td>{translate(roles[entry.role] || entry.role)}</td><td><span className={`admin-badge ${entry.is_active ? '' : 'is-hidden'}`}><Icon name={entry.is_active ? 'check' : 'lock'} size={14}/>{translate(entry.is_active ? 'Активен' : 'Отключён')}</span></td>
+          <td><button className="icon-button" aria-label={`${translate('Изменить права')}: ${entry.full_name}`} onClick={() => {setNotice(''); setEditor(entry);}}><Icon name="edit" size={18}/></button></td>
         </tr>)}</tbody></table></div>
         <div className="admin-table-footer"><span>Показано {query.offset + 1}–{query.offset + page.items.length} из {page.total}</span><div><button className="icon-button" aria-label="Предыдущая страница пользователей" disabled={!query.offset} onClick={() => {setLoading(true); setQuery(current => ({...current, offset: current.offset - limit}));}}><Icon name="left" size={17}/></button><button className="icon-button" aria-label="Следующая страница пользователей" disabled={query.offset + limit >= page.total} onClick={() => {setLoading(true); setQuery(current => ({...current, offset: current.offset + limit}));}}><Icon name="right" size={17}/></button></div></div>
-      </> : <div className="admin-empty"><Icon name="guests" size={35}/><h3>Пользователи не найдены</h3><p>Попробуйте другое имя, почту или сбросьте фильтры.</p><button onClick={() => {setLoading(true); setQuery({...initialQuery});}}>Сбросить фильтры</button></div>}
+      </> : <div className="admin-empty"><Icon name="guests" size={35}/><h3>{translate('Пользователи не найдены')}</h3><p>{translate('Попробуйте другое имя, почту или сбросьте фильтры.')}</p><button onClick={() => {setLoading(true); setQuery({...initialQuery});}}>{translate('Сбросить фильтры')}</button></div>}
     </section>}
   </>;
 }
