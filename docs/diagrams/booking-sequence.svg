@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="930" height="1350" preserveAspectRatio="xMinYMin meet" viewBox="0 0 930 1350" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="930" height="1350"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1350)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="930" height="1350" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="30" y="1313" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,2626) scale(1,-1)">UML SEQUENCE | BOOKING &amp; PAYMENT</text>
+			<text x="30" y="1286" style="font-family: Helvetica; font-size: 12px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,2572) scale(1,-1)">Logical UI scenario aligned with tested API behavior; browser interactions were not executed.</text>
+			<rect x="15" y="1210" width="130" height="42" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="57.328" y="1225" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,2450) scale(1,-1)">Guest</text>
+			<path d="M 80,1210 L 80,80 Z" style="stroke: rgb(32%,39%,46%); stroke-linecap: butt; stroke-width: 0.8; stroke-dasharray: 5, 5;"/>
+			<rect x="240" y="1210" width="130" height="42" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="272.992" y="1225" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,2450) scale(1,-1)">React UI</text>
+			<path d="M 305,1210 L 305,80 Z" style="stroke: rgb(32%,39%,46%); stroke-linecap: butt; stroke-width: 0.8; stroke-dasharray: 5, 5;"/>
+			<rect x="525" y="1210" width="130" height="42" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="560.216" y="1225" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,2450) scale(1,-1)">FastAPI</text>
+			<path d="M 590,1210 L 590,80 Z" style="stroke: rgb(32%,39%,46%); stroke-linecap: butt; stroke-width: 0.8; stroke-dasharray: 5, 5;"/>
+			<rect x="760" y="1210" width="130" height="42" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="778.768" y="1225" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,2450) scale(1,-1)">PostgreSQL</text>
+			<path d="M 825,1210 L 825,80 Z" style="stroke: rgb(32%,39%,46%); stroke-linecap: butt; stroke-width: 0.8; stroke-dasharray: 5, 5;"/>
+			<path d="M 80,1170 L 305,1170 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,1170 L 297,1166.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,1170 L 297,1173.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="147.34449999999998" y="1179" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,2358) scale(1,-1)">Register / log in</text>
+			<path d="M 305,1130 L 590,1130 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,1130 L 582,1126.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,1130 L 582,1133.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="356.4545" y="1139" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,2278) scale(1,-1)">POST /auth/register; /auth/login</text>
+			<path d="M 590,1090 L 825,1090 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,1090 L 817,1086.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,1090 L 817,1093.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="595.8625" y="1099" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,2198) scale(1,-1)">Create guest; read hash; store session</text>
+			<path d="M 825,1050 L 590,1050 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; stroke-dasharray: 5, 4;"/>
+			<path d="M 590,1050 L 598,1053.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,1050 L 598,1046.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="620.075" y="1059" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,2118) scale(1,-1)">Account / refresh-token record</text>
+			<path d="M 590,1010 L 305,1010 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; stroke-dasharray: 5, 4;"/>
+			<path d="M 305,1010 L 313,1013.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,1010 L 313,1006.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="356.64300000000003" y="1019" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,2038) scale(1,-1)">Profile; access + refresh tokens</text>
+			<path d="M 80,970 L 305,970 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,970 L 297,966.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,970 L 297,973.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="131.44549999999998" y="979" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1958) scale(1,-1)">Select room and stay</text>
+			<path d="M 305,930 L 590,930 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,930 L 582,926.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,930 L 582,933.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="385.009" y="939" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1878) scale(1,-1)">GET /rooms/available</text>
+			<path d="M 590,890 L 825,890 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,890 L 817,886.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,890 L 817,893.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="617.553" y="899" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1798) scale(1,-1)">Query rooms; exclude overlaps</text>
+			<path d="M 825,850 L 590,850 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; stroke-dasharray: 5, 4;"/>
+			<path d="M 590,850 L 598,853.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,850 L 598,846.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="629.474" y="859" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1718) scale(1,-1)">Available rooms and prices</text>
+			<path d="M 590,810 L 305,810 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; stroke-dasharray: 5, 4;"/>
+			<path d="M 305,810 L 313,813.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,810 L 313,806.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="405.9585" y="819" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1638) scale(1,-1)">Search results</text>
+			<path d="M 80,770 L 305,770 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,770 L 297,766.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,770 L 297,773.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="135.79399999999998" y="779" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1558) scale(1,-1)">Confirm reservation</text>
+			<path d="M 305,730 L 590,730 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,730 L 582,726.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,730 L 582,733.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="358.0925" y="739" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1478) scale(1,-1)">POST /bookings + Bearer JWT</text>
+			<path d="M 590,690 L 825,690 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,690 L 817,686.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,690 L 817,693.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="596.597" y="699" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1398) scale(1,-1)">TX: lock room; recheck; insert pending</text>
+			<path d="M 825,650 L 590,650 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; stroke-dasharray: 5, 4;"/>
+			<path d="M 590,650 L 598,653.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,650 L 598,646.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="638.145" y="659" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1318) scale(1,-1)">Commit; calculated total</text>
+			<path d="M 590,610 L 305,610 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; stroke-dasharray: 5, 4;"/>
+			<path d="M 305,610 L 313,613.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,610 L 313,606.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="385.347" y="619" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1238) scale(1,-1)">201; pending booking</text>
+			<rect x="25" y="278" width="875" height="295" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1; fill: none; fill-rule: evenodd;"/>
+			<text x="37" y="551" style="font-family: Helvetica-Bold; font-size: 14px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1102) scale(1,-1)">loop: payment attempts with UUID Idempotency-Key</text>
+			<path d="M 80,520 L 305,520 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,520 L 297,516.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,520 L 297,523.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="115.917" y="529" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1058) scale(1,-1)">Submit simulated payment</text>
+			<path d="M 305,483 L 590,483 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,483 L 582,479.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,483 L 582,486.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="358.983" y="492" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,984) scale(1,-1)">POST /bookings/{id}/payments</text>
+			<path d="M 590,446 L 825,446 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,446 L 817,442.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,446 L 817,449.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="601.8295" y="455" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,910) scale(1,-1)">TX: lock booking; owner + key check</text>
+			<rect x="332" y="299" width="553" height="125" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,98%); fill-rule: evenodd;"/>
+			<text x="345" y="403" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,806) scale(1,-1)">alt</text>
+			<text x="345" y="381" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,762) scale(1,-1)">[matching existing key] Return stored payment; no insert.</text>
+			<path d="M 332,370 L 885,370 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 5, 4;"/>
+			<text x="345" y="351" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,702) scale(1,-1)">[new key + pending] Insert payment; succeeded =&gt; confirmed;</text>
+			<text x="345" y="331" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,662) scale(1,-1)">failed =&gt; keep pending. Commit payment and booking together.</text>
+			<text x="345" y="311" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,622) scale(1,-1)">Return 200 with payment and current booking status.</text>
+			<path d="M 80,240 L 305,240 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,240 L 297,236.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,240 L 297,243.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="133.974" y="249" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,498) scale(1,-1)">Cancel own booking</text>
+			<path d="M 305,202 L 590,202 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,202 L 582,198.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 590,202 L 582,205.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="368.3755" y="211" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,422) scale(1,-1)">POST /bookings/{id}/cancel</text>
+			<path d="M 590,164 L 825,164 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,164 L 817,160.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 825,164 L 817,167.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="594.439" y="173" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,346) scale(1,-1)">TX: lock; check access; cancel; commit</text>
+			<path d="M 590,122 L 305,122 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; stroke-dasharray: 5, 4;"/>
+			<path d="M 305,122 L 313,125.84 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<path d="M 305,122 L 313,118.16 Z" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5;"/>
+			<text x="342.005" y="131" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,262) scale(1,-1)">200; cancelled; room available again</text>
+			<text x="30" y="48" style="font-family: Helvetica; font-size: 12px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,96) scale(1,-1)">Precondition: valid dates and active room. Invalid requests may return 401 / 403 / 404 / 409 / 422.</text>
+			<text x="30" y="28" style="font-family: Helvetica; font-size: 12px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,56) scale(1,-1)">Amounts calculated server-side. Payment history retained; no real gateway or refund. TX = transaction.</text>
+		</g>
+	</g>
+</svg>

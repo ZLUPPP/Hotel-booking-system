@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="930" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 930" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="930"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-930)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="930" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="40" y="892" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1784) scale(1,-1)">QONAQ HOTEL | UML DOMAIN MODEL</text>
+			<text x="40" y="868" style="font-family: Helvetica; font-size: 13px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,1736) scale(1,-1)">SQLAlchemy Core tables represented in UML class notation; selected fields, actual foreign-key relationships.</text>
+			<polyline points="340 745, 450 745" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="350" y="755" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1510) scale(1,-1)">1</text>
+			<text x="410" y="755" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1510) scale(1,-1)">0..*</text>
+			<polyline points="750 745, 860 745" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="758" y="755" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1510) scale(1,-1)">0..*</text>
+			<text x="842" y="755" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1510) scale(1,-1)">1</text>
+			<polyline points="190 610, 190 480" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="200" y="590" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1180) scale(1,-1)">1</text>
+			<text x="200" y="490" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,980) scale(1,-1)">0..*</text>
+			<polyline points="40 650, 20 650, 20 150, 40 150" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="23" y="660" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1320) scale(1,-1)">1</text>
+			<text x="23" y="160" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,320) scale(1,-1)">0..*</text>
+			<polyline points="600 580, 600 440" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="610" y="560" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1120) scale(1,-1)">1</text>
+			<text x="610" y="450" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,900) scale(1,-1)">0..*</text>
+			<polyline points="750 620, 800 620, 800 390, 860 390" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="758" y="630" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1260) scale(1,-1)">1</text>
+			<text x="818" y="400" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,800) scale(1,-1)">0..1</text>
+			<polyline points="1010 610, 1010 420" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="1020" y="590" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1180) scale(1,-1)">1</text>
+			<text x="1020" y="430" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,860) scale(1,-1)">0..*</text>
+			<polyline points="340 630, 375 630, 375 42, 1010 42, 1010 200" style="stroke: rgb(7%,49%,57%); stroke-linecap: butt; stroke-width: 1.5; fill: None; fill-rule: evenodd;"/>
+			<text x="350" y="640" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,1280) scale(1,-1)">1</text>
+			<text x="1020" y="175" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(7%,49%,57%); stroke:none;" transform="translate(0,350) scale(1,-1)">0..*</text>
+			<rect x="40" y="610" width="300" height="220" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="40" y="781" width="300" height="49" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="54" y="811" style="font-family: Helvetica; font-size: 10px;fill: rgb(61%,85%,89%); stroke:none;" transform="translate(0,1622) scale(1,-1)">&lt;&lt;table&gt;&gt;</text>
+			<text x="54" y="791" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1582) scale(1,-1)">Guests</text>
+			<text x="54" y="758" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1516) scale(1,-1)">id: UUID [PK]</text>
+			<text x="54" y="739" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1478) scale(1,-1)">email: string [unique]</text>
+			<text x="54" y="720" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1440) scale(1,-1)">password_hash: string</text>
+			<text x="54" y="701" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1402) scale(1,-1)">full_name: string</text>
+			<text x="54" y="682" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1364) scale(1,-1)">role: guest | receptionist | admin</text>
+			<text x="54" y="663" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1326) scale(1,-1)">is_active: boolean</text>
+			<text x="54" y="644" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1288) scale(1,-1)">profile fields / created_at</text>
+			<rect x="450" y="580" width="300" height="250" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="450" y="781" width="300" height="49" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="464" y="811" style="font-family: Helvetica; font-size: 10px;fill: rgb(61%,85%,89%); stroke:none;" transform="translate(0,1622) scale(1,-1)">&lt;&lt;table&gt;&gt;</text>
+			<text x="464" y="791" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1582) scale(1,-1)">Bookings</text>
+			<text x="464" y="758" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1516) scale(1,-1)">id: UUID [PK]</text>
+			<text x="464" y="739" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1478) scale(1,-1)">guest_id: UUID [FK]</text>
+			<text x="464" y="720" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1440) scale(1,-1)">room_id: UUID [FK]</text>
+			<text x="464" y="701" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1402) scale(1,-1)">check_in / check_out: date</text>
+			<text x="464" y="682" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1364) scale(1,-1)">guest_count: int [nullable]</text>
+			<text x="464" y="663" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1326) scale(1,-1)">status: pending | confirmed | cancelled</text>
+			<text x="464" y="644" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1288) scale(1,-1)">total_amount: Decimal(12,2)</text>
+			<text x="464" y="625" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1250) scale(1,-1)">currency: string / created_at</text>
+			<rect x="860" y="610" width="300" height="220" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="860" y="781" width="300" height="49" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="874" y="811" style="font-family: Helvetica; font-size: 10px;fill: rgb(61%,85%,89%); stroke:none;" transform="translate(0,1622) scale(1,-1)">&lt;&lt;table&gt;&gt;</text>
+			<text x="874" y="791" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,1582) scale(1,-1)">Rooms</text>
+			<text x="874" y="758" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1516) scale(1,-1)">id: UUID [PK]</text>
+			<text x="874" y="739" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1478) scale(1,-1)">number: string [unique]</text>
+			<text x="874" y="720" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1440) scale(1,-1)">room_type: string</text>
+			<text x="874" y="701" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1402) scale(1,-1)">capacity: int &gt; 0</text>
+			<text x="874" y="682" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1364) scale(1,-1)">price_per_night: Decimal(12,2)</text>
+			<text x="874" y="663" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1326) scale(1,-1)">currency: string</text>
+			<text x="874" y="644" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,1288) scale(1,-1)">is_active: boolean</text>
+			<rect x="40" y="310" width="300" height="170" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="40" y="431" width="300" height="49" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="54" y="461" style="font-family: Helvetica; font-size: 10px;fill: rgb(61%,85%,89%); stroke:none;" transform="translate(0,922) scale(1,-1)">&lt;&lt;table&gt;&gt;</text>
+			<text x="54" y="441" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,882) scale(1,-1)">RefreshTokens</text>
+			<text x="54" y="408" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,816) scale(1,-1)">id: UUID [PK]</text>
+			<text x="54" y="389" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,778) scale(1,-1)">guest_id: UUID [FK]</text>
+			<text x="54" y="370" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,740) scale(1,-1)">token_hash: string [unique]</text>
+			<text x="54" y="351" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,702) scale(1,-1)">expires_at: datetime</text>
+			<text x="54" y="332" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,664) scale(1,-1)">revoked_at: datetime [nullable]</text>
+			<rect x="40" y="80" width="300" height="170" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="40" y="201" width="300" height="49" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="54" y="231" style="font-family: Helvetica; font-size: 10px;fill: rgb(61%,85%,89%); stroke:none;" transform="translate(0,462) scale(1,-1)">&lt;&lt;table&gt;&gt;</text>
+			<text x="54" y="211" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,422) scale(1,-1)">PasswordResetTokens</text>
+			<text x="54" y="178" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,356) scale(1,-1)">id: UUID [PK]</text>
+			<text x="54" y="159" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,318) scale(1,-1)">guest_id: UUID [FK]</text>
+			<text x="54" y="140" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,280) scale(1,-1)">token_hash: string [unique]</text>
+			<text x="54" y="121" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,242) scale(1,-1)">expires_at: datetime</text>
+			<text x="54" y="102" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,204) scale(1,-1)">used_at: datetime [nullable]</text>
+			<rect x="450" y="200" width="300" height="240" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="450" y="391" width="300" height="49" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="464" y="421" style="font-family: Helvetica; font-size: 10px;fill: rgb(61%,85%,89%); stroke:none;" transform="translate(0,842) scale(1,-1)">&lt;&lt;table&gt;&gt;</text>
+			<text x="464" y="401" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,802) scale(1,-1)">Payments</text>
+			<text x="464" y="368" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,736) scale(1,-1)">id: UUID [PK]</text>
+			<text x="464" y="349" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,698) scale(1,-1)">booking_id: UUID [FK]</text>
+			<text x="464" y="330" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,660) scale(1,-1)">idempotency_key: UUID [unique]</text>
+			<text x="464" y="311" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,622) scale(1,-1)">amount: Decimal(12,2)</text>
+			<text x="464" y="292" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,584) scale(1,-1)">currency: string</text>
+			<text x="464" y="273" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,546) scale(1,-1)">status: pending | succeeded | failed</text>
+			<text x="464" y="254" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,508) scale(1,-1)">method: card | kaspi | wallet</text>
+			<text x="464" y="235" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,470) scale(1,-1)">failure_reason / created_at</text>
+			<rect x="860" y="200" width="300" height="220" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(96%,97%,98%); fill-rule: evenodd;"/>
+			<rect x="860" y="371" width="300" height="49" style="stroke: rgb(9%,20%,29%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,20%,29%); fill-rule: evenodd;"/>
+			<text x="874" y="401" style="font-family: Helvetica; font-size: 10px;fill: rgb(61%,85%,89%); stroke:none;" transform="translate(0,802) scale(1,-1)">&lt;&lt;table&gt;&gt;</text>
+			<text x="874" y="381" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,762) scale(1,-1)">Reviews</text>
+			<text x="874" y="348" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,696) scale(1,-1)">id: UUID [PK]</text>
+			<text x="874" y="329" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,658) scale(1,-1)">booking_id: UUID [FK, unique]</text>
+			<text x="874" y="310" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,620) scale(1,-1)">room_id: UUID [FK]</text>
+			<text x="874" y="291" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,582) scale(1,-1)">guest_id: UUID [FK]</text>
+			<text x="874" y="272" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,544) scale(1,-1)">rating: int [1..5]</text>
+			<text x="874" y="253" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,506) scale(1,-1)">comment: string [nullable]</text>
+			<text x="874" y="234" style="font-family: Helvetica; font-size: 12px;fill: rgb(9%,20%,29%); stroke:none;" transform="translate(0,468) scale(1,-1)">created_at / updated_at</text>
+			<text x="450" y="135" style="font-family: Helvetica; font-size: 12px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,270) scale(1,-1)">Booking dates: [check_in, check_out); checkout is exclusive.</text>
+			<text x="450" y="115" style="font-family: Helvetica; font-size: 12px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,230) scale(1,-1)">Pending and confirmed stays cannot overlap for the same room.</text>
+			<text x="450" y="95" style="font-family: Helvetica; font-size: 12px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,190) scale(1,-1)">At most one succeeded payment and one review per booking.</text>
+			<text x="40" y="18" style="font-family: Helvetica; font-size: 11px;fill: rgb(32%,39%,46%); stroke:none;" transform="translate(0,36) scale(1,-1)">Source: backend/models/*.py | PK = primary key; FK = foreign key | No ORM inheritance is implied.</text>
+		</g>
+	</g>
+</svg>
