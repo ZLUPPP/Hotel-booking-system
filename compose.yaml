@@ -11,6 +11,13 @@ x-backend: &backend
     ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-30}
     CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:5173"]}
     LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    APP_ENV: ${APP_ENV:-production}
+    FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    SMTP_FROM: ${SMTP_FROM:-Qonaq Hotel <no-reply@localhost>}
 
 services:
   db:

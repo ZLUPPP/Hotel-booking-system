@@ -4,6 +4,7 @@ import {detailsFor} from './roomDetails';
 import {count, dateLabel, Feedback, Icon, image, Modal, money, stayLength} from './ui';
 import {RoomRating} from './Reviews';
 import {RoomCard} from './RoomCard';
+import {translate} from './i18n';
 
 const roomType = room => detailsFor(room)[0];
 
@@ -56,10 +57,10 @@ function Question({question, answer}) {
   const id = useId();
   return <div className="question">
     <h3><button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)}>
-      {question}<Icon name="plus" size={20}/>
+      {translate(question)}<Icon name="plus" size={20}/>
     </button></h3>
     <div id={id} className="fold" data-open={open} inert={!open}>
-      <div className="fold-content"><p>{answer}</p></div>
+      <div className="fold-content"><p>{translate(answer)}</p></div>
     </div>
   </div>;
 }
@@ -72,95 +73,95 @@ function HotelSections() {
           <img src={image('lounge')} alt="Зал с обеденными столами и тёплым освещением" loading="lazy" width="1400" height="900"/>
         </figure>
         <div>
-          <span className="section-kicker">Об отеле</span>
-          <h2>Гостеприимство в деталях</h2>
-          <p>Qonaq по-казахски означает «гость». В этом слове заложена идея нашего отеля: встречать с теплом и оставлять вам пространство для отдыха.</p>
-          <p>Дерево, мягкий свет и спокойные оттенки напоминают о природе Заилийского Алатау. Здесь приятно начать день за чашкой кофе или вернуться после прогулки.</p>
-          <a className="quiet-link" href="#experiences">Как провести время <Icon name="arrow" size={18}/></a>
+          <span className="section-kicker">{translate('Об отеле')}</span>
+          <h2>{translate('Гостеприимство в деталях')}</h2>
+          <p>{translate('Qonaq по-казахски означает «гость». В этом слове заложена идея нашего отеля: встречать с теплом и оставлять вам пространство для отдыха.')}</p>
+          <p>{translate('Дерево, мягкий свет и спокойные оттенки напоминают о природе Заилийского Алатау. Здесь приятно начать день за чашкой кофе или вернуться после прогулки.')}</p>
+          <a className="quiet-link" href="#experiences">{translate('Как провести время')} <Icon name="arrow" size={18}/></a>
         </div>
       </div>
     </section>
     <section id="experiences" className="container experiences">
       <div className="section-heading">
-        <div><span className="section-kicker">Впечатления</span><h2>День в своём ритме</h2></div>
-        <p>От неспешного завтрака до прогулки среди гор.</p>
+        <div><span className="section-kicker">{translate('Впечатления')}</span><h2>{translate('День в своём ритме')}</h2></div>
+        <p>{translate('От неспешного завтрака до прогулки среди гор.')}</p>
       </div>
       <div className="experience-grid">
         <article>
           <img src={image('breakfast')} alt="Горячий завтрак с тостом и томатами" loading="lazy" width="1100" height="720"/>
-          <h3>Утро за столом</h3>
-          <p>Начните день с горячего завтрака и чашки кофе, прежде чем отправиться на прогулку или заняться делами.</p>
+          <h3>{translate('Утро за столом')}</h3>
+          <p>{translate('Начните день с горячего завтрака и чашки кофе, прежде чем отправиться на прогулку или заняться делами.')}</p>
         </article>
         <article>
           <img src={image('mountains')} alt="Лес и горные вершины" loading="lazy" width="1100" height="720"/>
-          <h3>Время в горах</h3>
-          <p>Выделите день на предгорья Алматы. Возьмите удобную обувь, чтобы гулять дольше и останавливаться там, где открывается вид.</p>
+          <h3>{translate('Время в горах')}</h3>
+          <p>{translate('Выделите день на предгорья Алматы. Возьмите удобную обувь, чтобы гулять дольше и останавливаться там, где открывается вид.')}</p>
         </article>
       </div>
     </section>
     <section id="faq" className="faq-section">
       <div className="container faq-layout">
-        <div><span className="section-kicker">Перед поездкой</span><h2>Частые вопросы</h2></div>
+        <div><span className="section-kicker">{translate('Перед поездкой')}</span><h2>{translate('Частые вопросы')}</h2></div>
         <div className="questions">{questions.map(([question, answer]) =>
           <Question key={question} question={question} answer={answer}/>)}</div>
       </div>
     </section>
     <section className="closing">
       <div className="container closing-inner">
-        <div><h2>До встречи в Qonaq</h2><p>Выберите даты вашего следующего заезда.</p></div>
-        <a className="light-button" href="#search">Запланировать поездку <Icon name="arrow" size={19}/></a>
+        <div><h2>{translate('До встречи в Qonaq')}</h2><p>{translate('Выберите даты вашего следующего заезда.')}</p></div>
+        <a className="light-button" href="#search">{translate('Запланировать поездку')} <Icon name="arrow" size={19}/></a>
       </div>
     </section>
   </>;
 }
 
 export function Home({filters, setFilters, onSearch, searched, page, pending, loading, onPage, selectRoom,
-  saveRoom, error, catalogError, retry, preferredRoom, clearRoom, searchAll}) {
+  saveRoom, error, catalogError, retry, preferredRoom, clearRoom, searchAll, favoriteIds, onToggleFavorite}) {
   const empty = !page.items.length && !loading && !pending;
   return <main id="main">
     <section className="hero">
       <img className="hero-image" src={image('qonaq-alatau')} alt="" fetchPriority="high" width="1942" height="809"/>
       <div className="container hero-inner">
-        <span className="hero-location"><Icon name="pin" size={17}/> Алматы, Казахстан</span>
-        <h1>У подножия гор,<br/>вдали от спешки</h1>
-        <p>Qonaq Hotel в предгорьях Алатау. Тёплый приём, спокойные вечера и время для себя.</p>
+        <span className="hero-location"><Icon name="pin" size={17}/> {translate('Алматы, Казахстан')}</span>
+        <h1>{translate('У подножия гор, вдали от спешки')}</h1>
+        <p>{translate('Qonaq Hotel в предгорьях Алатау. Тёплый приём, спокойные вечера и время для себя.')}</p>
         <div className="hero-actions">
-          <a href="#search" className="light-button">Выбрать даты <Icon name="arrow" size={19}/></a>
-          <a href="#rooms" className="hero-link">Посмотреть номера <Icon name="down" size={17}/></a>
+          <a href="#search" className="light-button">{translate('Выбрать даты')} <Icon name="arrow" size={19}/></a>
+          <a href="#rooms" className="hero-link">{translate('Посмотреть номера')} <Icon name="down" size={17}/></a>
         </div>
       </div>
     </section>
     <div className="welcome">
       <div className="container welcome-inner">
         <div className="welcome-mark"><Icon name="mark" size={28}/><span>Qonaq Hotel</span></div>
-        <p>Бутик-отель в предгорьях Заилийского Алатау</p>
-        <a href="#hotel" className="quiet-link">Об отеле <Icon name="arrow" size={18}/></a>
+          <p>{translate('Бутик-отель в предгорьях Заилийского Алатау')}</p>
+        <a href="#hotel" className="quiet-link">{translate('Об отеле')} <Icon name="arrow" size={18}/></a>
       </div>
     </div>
     <BookingCalendar filters={filters} setFilters={setFilters} onSearch={onSearch} pending={pending}
       error={error} preferredRoom={preferredRoom} clearRoom={clearRoom}/>
     <section id="rooms" className="container rooms-section" aria-labelledby="rooms-title" aria-busy={loading || pending}>
       <div className="section-heading">
-        <div><span className="section-kicker">Проживание</span>
-          <h2 id="rooms-title" tabIndex={-1}>{searched ? 'Свободные номера' : 'Номера и люксы'}</h2>
+        <div><span className="section-kicker">{translate('Проживание')}</span>
+          <h2 id="rooms-title" tabIndex={-1}>{translate(searched ? 'Свободные номера' : 'Номера и люксы')}</h2>
           <p>{searched ? `${dateLabel(searched.check_in, true)} — ${dateLabel(searched.check_out, true)} · ${count(Number(searched.capacity), 'гость', 'гостя', 'гостей')}` :
-            'От уютного классического номера до просторной резиденции.'}</p></div>
+            translate('От уютного классического номера до просторной резиденции.')}</p></div>
         {!loading && !catalogError && <span className="result-count" role="status">{count(page.total, 'номер', 'номера', 'номеров')}</span>}
       </div>
       {searched?.room_id && <div className="result-tools">
-        <button className="secondary" onClick={searchAll} disabled={pending}>Все номера на эти даты <Icon name="arrow" size={17}/></button>
+        <button className="secondary" onClick={searchAll} disabled={pending}>{translate('Все номера на эти даты')} <Icon name="arrow" size={17}/></button>
       </div>}
       <Feedback error={catalogError}/>
-      {loading && <p className="empty" role="status">Загружаем номера…</p>}
+      {loading && <p className="empty" role="status">{translate('Загружаем номера…')}</p>}
       {empty && <div className="empty">
         <Icon name="bed" size={31}/>
-        <h3>{catalogError ? 'Каталог недоступен' : searched?.room_id ? 'Номер недоступен на этих условиях' : searched ? 'На эти даты мест нет' : 'Каталог пока пуст'}</h3>
-        <p>{catalogError ? 'Попробуйте загрузить номера ещё раз.' : searched ? 'Измените даты, число гостей или фильтры.' : 'Доступные для бронирования номера появятся здесь.'}</p>
-        {catalogError ? <button onClick={retry}>Обновить каталог</button> : searched && <a className="secondary" href="#search">Изменить поиск</a>}
+        <h3>{translate(catalogError ? 'Каталог недоступен' : searched?.room_id ? 'Номер недоступен на этих условиях' : searched ? 'На эти даты мест нет' : 'Каталог пока пуст')}</h3>
+        <p>{translate(catalogError ? 'Попробуйте загрузить номера ещё раз.' : searched ? 'Измените даты, число гостей или фильтры.' : 'Доступные для бронирования номера появятся здесь.')}</p>
+        {catalogError ? <button onClick={retry}>{translate('Обновить каталог')}</button> : searched && <a className="secondary" href="#search">{translate('Изменить поиск')}</a>}
       </div>}
       <div className="room-grid">{page.items.map(room => <RoomCard key={room.id} room={room} searched={searched}
-        selectRoom={selectRoom} saveRoom={saveRoom} pending={pending}/>)}</div>
-      {page.items.length > 0 && <p className="photo-note">Фотографии показывают примеры интерьеров.</p>}
+        selectRoom={selectRoom} saveRoom={saveRoom} pending={pending} favoriteIds={favoriteIds} onToggleFavorite={onToggleFavorite}/>)}</div>
+      {page.items.length > 0 && <p className="photo-note">{translate('Фотографии показывают примеры интерьеров.')}</p>}
       <Pagination page={page} pending={pending} onPage={onPage}/>
       {saveRoom && <RoomEditor save={body => saveRoom(null, body)} busy={pending}/>}
     </section>
@@ -174,17 +175,17 @@ export function BookingDialog({draft, user, pending, error, close, confirm}) {
   const nights = stayLength(dates.check_in, dates.check_out);
 
   return <Modal title={roomType(room)} onClose={close}>
-    <p className="dialog-type">Номер {room.number}</p>
+    <p className="dialog-type">{translate('Номер')} {room.number}</p>
     <dl className="booking-summary">
-      <div><dt>Заезд</dt><dd>{dateLabel(dates.check_in, true)}</dd></div>
-      <div><dt>Выезд</dt><dd>{dateLabel(dates.check_out, true)}</dd></div>
-      <div><dt>Гости</dt><dd>{dates.capacity}</dd></div>
-      <div><dt>За {count(nights, 'ночь', 'ночи', 'ночей')}</dt><dd>{money(room.total_amount, room.currency)}</dd></div>
+      <div><dt>{translate('Заезд')}</dt><dd>{dateLabel(dates.check_in, true)}</dd></div>
+      <div><dt>{translate('Выезд')}</dt><dd>{dateLabel(dates.check_out, true)}</dd></div>
+      <div><dt>{translate('Гости')}</dt><dd>{dates.capacity}</dd></div>
+      <div><dt>{translate('За')} {count(nights, 'ночь', 'ночи', 'ночей')}</dt><dd>{money(room.total_amount, room.currency)}</dd></div>
     </dl>
     <Feedback error={error}/>
-    {!user && <p className="dialog-hint">Войдите или создайте аккаунт. Выбранный номер и даты сохранятся.</p>}
+    {!user && <p className="dialog-hint">{translate('Войдите или создайте аккаунт. Выбранный номер и даты сохранятся.')}</p>}
     <button className="primary dialog-confirm" onClick={confirm} disabled={pending}>
-      {pending ? 'Создаём бронь…' : user ? 'Подтвердить бронирование' : 'Войти и продолжить'} <Icon name="arrow" size={18}/>
+      {translate(pending ? 'Создаём бронь…' : user ? 'Подтвердить бронирование' : 'Войти и продолжить')} <Icon name="arrow" size={18}/>
     </button>
   </Modal>;
 }

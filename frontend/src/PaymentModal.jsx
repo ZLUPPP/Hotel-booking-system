@@ -1,6 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {Icon, money, Modal} from './ui';
 import {api} from './api';
+import {translate} from './i18n';
 import './payment-modal.css';
 
 export function PaymentModal({booking, user, onClose, onPay, busy}) {
@@ -84,7 +85,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
     setClientError('');
 
     try {
-      const res = await onPay(outcome);
+      const res = await onPay(outcome, method);
       if (res && res.payment && res.payment.status === 'failed') {
         setPaymentState('failed');
         setFailureReason(failMsg || 'Банк-эмитент отклонил операцию. Проверьте реквизиты карты, баланс или попробуйте другую карту.');
@@ -92,8 +93,10 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
         setPaymentState('success');
       }
     } catch (err) {
+      // Показываем настоящую причину, а не общую фразу: так видно, что ответил сервер.
+      console.error('payment failed', err);
       setPaymentState('failed');
-      setFailureReason('Произошла ошибка при обработке платежа. Пожалуйста, повторите попытку.');
+      setFailureReason(err?.message || 'Произошла ошибка при обработке платежа. Пожалуйста, повторите попытку.');
     }
   }
 
@@ -154,11 +157,11 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
   const finalReceiptPhone = useCustomContact ? customPhone : (accountPhone || 'номер телефона аккаунта');
 
   return (
-    <Modal title={paymentState === 'failed' ? 'Ошибка оплаты' : 'Оплата бронирования'} className="payment-dialog" onClose={onClose}>
+    <Modal title={translate(paymentState === 'failed' ? 'Ошибка оплаты' : 'Оплата бронирования')} className="payment-dialog" onClose={onClose}>
       <div className="payment-modal-content">
         <div className="payment-summary-bar">
           <div>
-            <span className="payment-summary-title">К оплате:</span>
+            <span className="payment-summary-title">{translate('К оплате:')}</span>
             <strong className="payment-summary-price">{money(booking.total_amount, booking.currency)}</strong>
           </div>
           <span className="payment-booking-badge">Бронь #{booking.id.slice(0, 8)}</span>
@@ -168,16 +171,20 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
         {paymentState === 'failed' && (
           <div className="payment-failed-screen">
             <div className="payment-failed-icon">✕</div>
-            <h3>Платёж не удался</h3>
+            <h3>{translate('Платёж не удался')}</h3>
             <p className="payment-failed-desc">
-              {failureReason || 'Банк отклонил транзакцию. Деньги не были списаны.'}
+              {translate(failureReason || 'Банк отклонил транзакцию. Деньги не были списаны.')}
             </p>
             <div className="payment-failed-info">
-              <span>Статус бронирования:</span> <strong>Ожидает оплаты (pending)</strong>
+              <span>{translate('Статус бронирования:')}</span> <strong>{translate('Ожидает оплаты')} (pending)</strong>
             </div>
             <div className="payment-actions">
-              <button type="button" className="btn-cancel" onClick={onClose}>
-                Закрыть
+              <button
+                type="button"
+                className="btn-cancel"
+                onClick={onClose}
+              >
+                {translate('Закрыть')}
               </button>
               <button
                 type="button"
@@ -187,7 +194,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                   setClientError('');
                 }}
               >
-                🔄 Попробовать снова
+                🔄 {translate('Попробовать снова')}
               </button>
             </div>
           </div>
@@ -197,22 +204,22 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
         {paymentState === 'success' && (
           <div className="payment-success-screen">
             <div className="payment-success-icon">✓</div>
-            <h3>Оплата прошла успешно!</h3>
-            <p>Бронирование подтверждено. Номер зарезервирован за вами.</p>
+            <h3>{translate('Оплата прошла успешно!')}</h3>
+            <p>{translate('Бронирование подтверждено. Номер зарезервирован за вами.')}</p>
 
             {sendReceipt && (
               <div className="receipt-sent-badge">
                 <Icon name="check" size={16} />
                 <span>
-                  Квитанция и ваучер отправлены на <strong>{finalReceiptEmail}</strong>
-                  {accountPhone || customPhone ? ` и WhatsApp (${finalReceiptPhone})` : ''}.
+                  {translate('Квитанция и ваучер отправлены на')} <strong>{finalReceiptEmail}</strong>
+                  {accountPhone || customPhone ? ` ${translate('и')} WhatsApp (${finalReceiptPhone})` : ''}.
                 </span>
               </div>
             )}
 
             <div className="payment-actions">
               <button type="button" className="btn-pay primary" onClick={onClose}>
-                Отлично, перейти к бронированиям
+                {translate('Отлично, перейти к бронированиям')}
               </button>
             </div>
           </div>
@@ -232,7 +239,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                 disabled={busy || paymentState === 'processing'}
               >
                 <span className="payment-tab-icon">💳</span>
-                <span>Карта</span>
+                <span>{translate('Карта')}</span>
               </button>
 
               <button
@@ -349,30 +356,30 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                   </div>
                   <div className="card-mockup-bottom">
                     <div className="card-mockup-holder">
-                      <small>Владелец</small>
+                      <small>{translate('Владелец')}</small>
                       <span>{cardHolder || (user?.full_name ? user.full_name.toUpperCase() : 'CARDHOLDER NAME')}</span>
                     </div>
                     <div className="card-mockup-exp">
-                      <small>Срок</small>
+                      <small>{translate('Срок')}</small>
                       <span>{expiry || 'MM/YY'}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="payment-presets">
-                  <span>Быстрое заполнение для теста:</span>
+                  <span>{translate('Быстрое заполнение для теста:')}</span>
                   <div className="payment-preset-buttons">
                     <button type="button" className="preset-btn success" onClick={() => fillPreset('success')}>
-                      ✓ Успешная карта
+                      ✓ {translate('Успешная карта')}
                     </button>
                     <button type="button" className="preset-btn fail" onClick={() => fillPreset('fail')}>
-                      ✕ Тестовый отказ
+                      ✕ {translate('Тестовый отказ')}
                     </button>
                   </div>
                 </div>
 
                 <label className="payment-field">
-                  <span>Номер банковской карты</span>
+                  <span>{translate('Номер банковской карты')}</span>
                   <input
                     type="text"
                     inputMode="numeric"
@@ -387,7 +394,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
 
                 <div className="payment-row">
                   <label className="payment-field">
-                    <span>Срок действия</span>
+                    <span>{translate('Срок действия')}</span>
                     <input
                       type="text"
                       inputMode="numeric"
@@ -417,7 +424,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                 </div>
 
                 <label className="payment-field">
-                  <span>Имя и фамилия владельца</span>
+                  <span>{translate('Имя и фамилия владельца')}</span>
                   <input
                     type="text"
                     autoComplete="cc-name"
@@ -430,15 +437,15 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                 </label>
 
                 <div className="payment-footnote">
-                  🔒 Безопасное TLS-соединение. Учебная симуляция: данные реальных карт не передаются.
+                  🔒 {translate('Безопасное TLS-соединение. Учебная симуляция: данные реальных карт не передаются.')}
                 </div>
 
                 <div className="payment-actions">
                   <button type="button" className="btn-cancel" onClick={onClose} disabled={busy || paymentState === 'processing'}>
-                    Отмена
+                    {translate('Отмена')}
                   </button>
                   <button type="submit" className="btn-pay primary" disabled={busy || paymentState === 'processing'}>
-                    {busy || paymentState === 'processing' ? 'Обработка платежа…' : `Оплатить ${money(booking.total_amount, booking.currency)}`}
+                    {busy || paymentState === 'processing' ? translate('Обработка платежа…') : `${translate('Оплатить')} ${money(booking.total_amount, booking.currency)}`}
                   </button>
                 </div>
               </form>
@@ -449,8 +456,8 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
               <div className="payment-qr-view">
                 <div className="kaspi-qr-header">
                   <span className="kaspi-red-badge">Kaspi.kz</span>
-                  <h3>Оплата через Kaspi QR</h3>
-                  <p>Отсканируйте QR-код в мобильном приложении Kaspi.kz для оплаты</p>
+                  <h3>{translate('Оплата через Kaspi QR')}</h3>
+                  <p>{translate('Отсканируйте QR-код в мобильном приложении Kaspi.kz для мгновенной оплаты')}</p>
                 </div>
 
                 <div className="kaspi-qr-box">
@@ -480,12 +487,15 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                   <span className="kaspi-amount">{money(booking.total_amount, booking.currency)}</span>
                 </div>
 
+                <p className="kaspi-instructions">
+                  {translate('После сканирования подтвердите оплату в приложении')}
+                </p>
                 <div className="payment-actions">
                   <button type="button" className="btn-cancel" onClick={onClose} disabled={busy || paymentState === 'processing'}>
-                    Отмена
+                    {translate('Отмена')}
                   </button>
                   <button type="button" className="btn-pay kaspi-btn" onClick={handleSubmit} disabled={busy || paymentState === 'processing'}>
-                    {busy || paymentState === 'processing' ? 'Подтверждение…' : 'Подтвердить оплату в Kaspi'}
+                    {busy || paymentState === 'processing' ? translate('Подтверждение…') : translate('Подтвердить оплату в Kaspi')}
                   </button>
                 </div>
               </div>
@@ -496,17 +506,17 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
               <div className="payment-fast-view">
                 <div className="fast-pay-card">
                   <div className="apple-badge-big"> Pay</div>
-                  <h3>Оплата через Apple Pay</h3>
-                  <p>Подтвердите платеж с помощью Face ID или Touch ID на вашем устройстве Apple</p>
+                  <h3>{translate('Оплата через Apple Pay')}</h3>
+                  <p>{translate('Подтвердите платеж с помощью Face ID или Touch ID на вашем устройстве Apple')}</p>
                   <div className="fast-pay-total">
-                    <span>Сумма к оплате</span>
+                    <span>{translate('Сумма к оплате')}</span>
                     <strong>{money(booking.total_amount, booking.currency)}</strong>
                   </div>
                 </div>
 
                 <div className="payment-actions">
                   <button type="button" className="btn-cancel" onClick={onClose} disabled={busy || paymentState === 'processing'}>
-                    Отмена
+                    {translate('Отмена')}
                   </button>
                   <button
                     type="button"
@@ -514,7 +524,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                     onClick={handleSubmit}
                     disabled={busy || paymentState === 'processing'}
                   >
-                    {busy || paymentState === 'processing' ? 'Авторизация Face ID…' : ' Оплатить с Apple Pay'}
+                    {busy || paymentState === 'processing' ? translate('Авторизация Face ID…') : translate(' Оплатить с Apple Pay')}
                   </button>
                 </div>
               </div>
@@ -527,17 +537,17 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                   <div className="google-badge-big">
                     <span style={{color: '#4285f4'}}>G</span> Pay
                   </div>
-                  <h3>Оплата через Google Pay</h3>
-                  <p>Быстрая оплата картой, привязанной к вашему Google Аккаунту</p>
+                  <h3>{translate('Оплата через Google Pay')}</h3>
+                  <p>{translate('Быстрая оплата картой, привязанной к вашему Google Аккаунту')}</p>
                   <div className="fast-pay-total">
-                    <span>Сумма к оплате</span>
+                    <span>{translate('Сумма к оплате')}</span>
                     <strong>{money(booking.total_amount, booking.currency)}</strong>
                   </div>
                 </div>
 
                 <div className="payment-actions">
                   <button type="button" className="btn-cancel" onClick={onClose} disabled={busy || paymentState === 'processing'}>
-                    Отмена
+                    {translate('Отмена')}
                   </button>
                   <button
                     type="button"
@@ -545,7 +555,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                     onClick={handleSubmit}
                     disabled={busy || paymentState === 'processing'}
                   >
-                    {busy || paymentState === 'processing' ? 'Авторизация…' : 'Оплатить через Google Pay'}
+                    {busy || paymentState === 'processing' ? translate('Авторизация…') : translate('Оплатить через Google Pay')}
                   </button>
                 </div>
               </div>

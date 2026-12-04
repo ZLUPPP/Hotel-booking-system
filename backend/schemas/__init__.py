@@ -35,13 +35,33 @@ class Login(EmailInput):
     password: str = Field(min_length=1, max_length=128)
 
 
+class PasswordChange(Input):
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class PasswordResetRequest(EmailInput):
+    pass
+
+
+class PasswordReset(Input):
+    token: str = Field(min_length=20, max_length=200)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
 class ProfilePatch(EmailInput):
     email: str | None = None
     full_name: str | None = Field(default=None, min_length=1, max_length=200)
+    display_name: str | None = Field(default=None, max_length=80)
+    phone: str | None = Field(default=None, max_length=32)
+    birth_date: date | None = None
+    citizenship: str | None = Field(default=None, max_length=80)
+    gender: Literal['female', 'male', 'other', 'prefer-not'] | None = None
+    address: str | None = Field(default=None, max_length=240)
 
     @model_validator(mode='after')
     def no_null(self):
-        if any(getattr(self, key) is None for key in self.model_fields_set):
+        if any(getattr(self, key) is None for key in self.model_fields_set & {'email', 'full_name'}):
             raise ValueError('Null fields are not supported')
         return self
 
@@ -61,6 +81,12 @@ class Profile(BaseModel):
     id: UUID
     email: str
     full_name: str
+    display_name: str | None = None
+    phone: str | None = None
+    birth_date: date | None = None
+    citizenship: str | None = None
+    gender: str | None = None
+    address: str | None = None
     role: str
     is_active: bool
     created_at: datetime
@@ -150,6 +176,7 @@ class BookingSummary(Booking):
 
 class PaymentCreate(Input):
     outcome: Literal['succeeded', 'failed']
+    method: Literal['card', 'kaspi', 'wallet'] = 'card'
 
 
 class Payment(BaseModel):
@@ -159,7 +186,20 @@ class Payment(BaseModel):
     amount: Decimal
     currency: str
     status: str
+    method: str = 'card'
     failure_reason: str | None
+    created_at: datetime
+
+
+class MyPayment(BaseModel):
+    id: UUID
+    booking_id: UUID
+    room_number: str
+    room_type: str
+    amount: Decimal
+    currency: str
+    status: str
+    method: str
     created_at: datetime
 
 

@@ -2,11 +2,12 @@ import React, {useState} from 'react';
 import {detailsFor} from './roomDetails';
 import {count, dateLabel, Icon, image, money, stayLength, today} from './ui';
 import {Stars} from './Reviews';
+import {currentLanguage, translate} from './i18n';
 import './booking-card.css';
 
 const bookingStatus = {pending: 'Ожидает оплаты', confirmed: 'Подтверждена', cancelled: 'Отменена'};
 const paymentStatus = {succeeded: 'Успешно', failed: 'Отклонён'};
-const months = new Intl.DateTimeFormat('ru', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+const months = () => new Intl.DateTimeFormat({ru:'ru-KZ',en:'en-US',kk:'kk-KZ'}[currentLanguage()], {month: 'long', year: 'numeric', timeZone: 'UTC'});
 const weekdays = [['Пн', 'Понедельник'], ['Вт', 'Вторник'], ['Ср', 'Среда'], ['Чт', 'Четверг'],
   ['Пт', 'Пятница'], ['Сб', 'Суббота'], ['Вс', 'Воскресенье']];
 
@@ -18,7 +19,7 @@ function StayCalendar({start, end}) {
   last.setUTCMonth(last.getUTCMonth() + 1, 0);
   const days = last.getUTCDate();
   const rows = Math.ceil((firstColumn + days) / 7);
-  const title = months.format(date);
+  const title = months().format(date);
   const multiple = start.slice(0, 7) !== end.slice(0, 7);
 
   function move(step) {
@@ -27,7 +28,7 @@ function StayCalendar({start, end}) {
     setMonth(next.toISOString().slice(0, 7));
   }
 
-  return <section className="booking-calendar" aria-label="Календарь проживания">
+  return <section className="booking-calendar" aria-label={translate('Календарь проживания')}>
     <div className="booking-calendar-heading">
       <h3 aria-live="polite">{title}</h3>
       {multiple && <div className="booking-month-controls">
@@ -60,7 +61,7 @@ function StayCalendar({start, end}) {
         })}
       </tr>)}</tbody>
     </table>
-    <div className="booking-calendar-key"><span><i/> Период проживания</span><span><i/> Выезд</span></div>
+    <div className="booking-calendar-key"><span><i/> {translate('Период проживания')}</span><span><i/> {translate('Выезд')}</span></div>
   </section>;
 }
 
@@ -74,43 +75,43 @@ export function BookingCard({booking: b, user, busy, onCancel, onPay, onHistory,
       <div className="booking-room-details">
         <div className="booking-image">
           <img src={image(photo)} alt={`Пример интерьера категории «${title}»`} loading="lazy"/>
-          <span className={'status ' + b.status}>{bookingStatus[b.status] || b.status}</span>
+          <span className={'status ' + b.status}>{translate(bookingStatus[b.status] || b.status)}</span>
         </div>
         <div className="booking-room-heading">
-          <div><p>Номер {b.room_number}</p><h2>{title}</h2></div>
-          <span><Icon name="guests" size={16}/> До {count(b.room_capacity, 'гостя', 'гостей', 'гостей')}</span>
+          <div><p>{translate('Номер')} {b.room_number}</p><h2>{translate(title)}</h2></div>
+          <span><Icon name="guests" size={16}/> {translate('До')} {count(b.room_capacity, 'гостя', 'гостей', 'гостей')}</span>
         </div>
-        {description && <p className="booking-description">{description}</p>}
+        {description && <p className="booking-description">{translate(description)}</p>}
         <dl className="booking-facts">
-          <div><dt>Заезд</dt><dd><time dateTime={b.check_in}>{dateLabel(b.check_in, true)}</time></dd></div>
-          <div><dt>Выезд</dt><dd><time dateTime={b.check_out}>{dateLabel(b.check_out, true)}</time></dd></div>
-          <div><dt>Гости</dt><dd>{b.guest_count == null ? 'Не указано' : count(b.guest_count, 'гость', 'гостя', 'гостей')}</dd></div>
-          <div><dt>Проживание</dt><dd>{nights}</dd></div>
+          <div><dt>{translate('Заезд')}</dt><dd><time dateTime={b.check_in}>{dateLabel(b.check_in, true)}</time></dd></div>
+          <div><dt>{translate('Выезд')}</dt><dd><time dateTime={b.check_out}>{dateLabel(b.check_out, true)}</time></dd></div>
+          <div><dt>{translate('Гости')}</dt><dd>{b.guest_count == null ? translate('Не указано') : count(b.guest_count, 'гость', 'гостя', 'гостей')}</dd></div>
+          <div><dt>{translate('Проживание')}</dt><dd>{nights}</dd></div>
         </dl>
       </div>
       <div className="booking-sidebar">
         <StayCalendar start={b.check_in} end={b.check_out}/>
         <div className="booking-amount">
-          <span>Стоимость проживания</span>
+          <span>{translate('Стоимость проживания')}</span>
           <strong>{money(b.total_amount, b.currency)}</strong>
           <small>Бронь № {b.id}</small>
         </div>
       </div>
     </div>
     <div className="booking-actions">
-      <button disabled={busy} aria-expanded={Boolean(history)} onClick={onHistory}>{history ? 'Скрыть платежи' : 'История платежей'}</button>
-      {canReview && <button disabled={busy} onClick={onReview}>{review ? 'Изменить отзыв' : 'Оставить отзыв'}</button>}
-      {b.status !== 'cancelled' && <button disabled={busy} onClick={onCancel}>Отменить бронь</button>}
+      <button disabled={busy} aria-expanded={Boolean(history)} onClick={onHistory}>{translate(history ? 'Скрыть платежи' : 'История платежей')}</button>
+      {canReview && <button disabled={busy} onClick={onReview}>{translate(review ? 'Изменить отзыв' : 'Оставить отзыв')}</button>}
+      {b.status !== 'cancelled' && <button disabled={busy} onClick={onCancel}>{translate('Отменить бронь')}</button>}
     </div>
-    {review && <div className="booking-review"><span>Ваш отзыв</span><Stars value={review.rating} size={16}/>{review.comment && <p>{review.comment}</p>}</div>}
+    {review && <div className="booking-review"><span>{translate('Ваш отзыв')}</span><Stars value={review.rating} size={16}/>{review.comment && <p>{review.comment}</p>}</div>}
     {b.status === 'pending' && b.guest_id === user.id && <div className="simulation">
-      <small>Бронирование ожидает оплаты.</small>
+      <small>{translate('Бронирование ожидает оплаты.')}</small>
       <button className="primary" disabled={busy} onClick={() => onPay()}>
-        💳 Перейти к оплате
+        💳 {translate('Перейти к оплате')}
       </button>
     </div>}
     {history && <div className="history">{history.length ? history.map(p => <p key={p.id}>
-      {paymentStatus[p.status] || p.status} · {money(p.amount, p.currency)} · {new Date(p.created_at).toLocaleString('ru')}
-    </p>) : <p>Платежей пока нет.</p>}</div>}
+      {translate(paymentStatus[p.status] || p.status)} · {money(p.amount, p.currency)} · {new Date(p.created_at).toLocaleString({ru:'ru-KZ',en:'en-US',kk:'kk-KZ'}[currentLanguage()])}
+    </p>) : <p>{translate('Платежей пока нет.')}</p>}</div>}
   </article>;
 }
