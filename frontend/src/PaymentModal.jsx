@@ -1,9 +1,10 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {Icon, money, Modal} from './ui';
+import {api} from './api';
 import './payment-modal.css';
 
-export function PaymentModal({booking, onClose, onPay, busy}) {
-  const [method, setMethod] = useState('card'); // 'card' | 'kaspi' | 'pay'
+export function PaymentModal({booking, user, onClose, onPay, busy}) {
+  const [method, setMethod] = useState('card'); // 'card' | 'kaspi' | 'apple' | 'google'
   const [cardNumber, setCardNumber] = useState('');
   const [expiry, setExpiry] = useState('');
   const [cvv, setCvv] = useState('');
@@ -11,6 +12,32 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
   const [clientError, setClientError] = useState('');
   const [paymentState, setPaymentState] = useState('idle'); // 'idle' | 'processing' | 'failed' | 'success'
   const [failureReason, setFailureReason] = useState('');
+
+  // Отправка квитанции на основе данных аккаунта
+  const [sendReceipt, setSendReceipt] = useState(true);
+  const [accountEmail, setAccountEmail] = useState(user?.email || '');
+  const [accountPhone, setAccountPhone] = useState('');
+  const [useCustomContact, setUseCustomContact] = useState(false);
+  const [customEmail, setCustomEmail] = useState('');
+  const [customPhone, setCustomPhone] = useState('');
+
+  // Загружаем актуальные данные профиля гостя
+  useEffect(() => {
+    try {
+      const extras = JSON.parse(localStorage.getItem('qonaq.profile-details') || '{}');
+      if (extras.phone) setAccountPhone(extras.phone);
+    } catch {
+      // ignore
+    }
+
+    if (!accountEmail) {
+      api('/users/me')
+        .then(profile => {
+          if (profile?.email) setAccountEmail(profile.email);
+        })
+        .catch(() => {});
+    }
+  }, [accountEmail]);
 
   // Форматирование номера карты (16 цифр c пробелами)
   function handleCardNumber(e) {
@@ -42,11 +69,11 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
       setCardNumber('4400 1234 5678 9010');
       setExpiry('12/28');
       setCvv('123');
-      setCardHolder('YERNAZAR SARSEMKHAN');
+      setCardHolder(user?.full_name?.toUpperCase() || 'YERNAZAR SARSEMKHAN');
     } else {
       setCardNumber('4000 0000 0000 0002');
-      setExpiry('01/21'); // Истёкший
-      setCvv('000'); // Тестовый отказ
+      setExpiry('01/21');
+      setCvv('000');
       setCardHolder('DECLINED TEST');
     }
     setClientError('');
@@ -71,20 +98,15 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
   }
 
   function handleSubmit(e) {
-    e.preventDefault();
+    e?.preventDefault();
     setClientError('');
 
-    if (method === 'kaspi') {
+    if (method === 'kaspi' || method === 'apple' || method === 'google') {
       processPayment('succeeded');
       return;
     }
 
-    if (method === 'pay') {
-      processPayment('succeeded');
-      return;
-    }
-
-    // Проверка карты
+    // Проверка банковской карты
     const rawNumber = cardNumber.replace(/\s/g, '');
     if (rawNumber.length < 13) {
       setClientError('Введите корректный номер карты (от 13 до 16 цифр)');
@@ -128,6 +150,9 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
     }
   }
 
+  const finalReceiptEmail = useCustomContact ? customEmail : (accountEmail || user?.email || 'email аккаунта');
+  const finalReceiptPhone = useCustomContact ? customPhone : (accountPhone || 'номер телефона аккаунта');
+
   return (
     <Modal title={paymentState === 'failed' ? 'Ошибка оплаты' : 'Оплата бронирования'} className="payment-dialog" onClose={onClose}>
       <div className="payment-modal-content">
@@ -151,11 +176,7 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
               <span>Статус бронирования:</span> <strong>Ожидает оплаты (pending)</strong>
             </div>
             <div className="payment-actions">
-              <button
-                type="button"
-                className="btn-cancel"
-                onClick={onClose}
-              >
+              <button type="button" className="btn-cancel" onClick={onClose}>
                 Закрыть
               </button>
               <button
@@ -178,22 +199,29 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
             <div className="payment-success-icon">✓</div>
             <h3>Оплата прошла успешно!</h3>
             <p>Бронирование подтверждено. Номер зарезервирован за вами.</p>
+
+            {sendReceipt && (
+              <div className="receipt-sent-badge">
+                <Icon name="check" size={16} />
+                <span>
+                  Квитанция и ваучер отправлены на <strong>{finalReceiptEmail}</strong>
+                  {accountPhone || customPhone ? ` и WhatsApp (${finalReceiptPhone})` : ''}.
+                </span>
+              </div>
+            )}
+
             <div className="payment-actions">
-              <button
-                type="button"
-                className="btn-pay primary"
-                onClick={onClose}
-              >
+              <button type="button" className="btn-pay primary" onClick={onClose}>
                 Отлично, перейти к бронированиям
               </button>
             </div>
           </div>
         )}
 
-        {/* Обычный экран оплаты */}
+        {/* Экран выбора способа оплаты */}
         {paymentState !== 'failed' && paymentState !== 'success' && (
           <>
-            {/* Вкладки методов оплаты */}
+            {/* Вкладки: Карта, Kaspi QR, Apple Pay, Google Pay */}
             <div className="payment-tabs" role="tablist">
               <button
                 type="button"
@@ -204,8 +232,9 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
                 disabled={busy || paymentState === 'processing'}
               >
                 <span className="payment-tab-icon">💳</span>
-                <span>Банковская карта</span>
+                <span>Карта</span>
               </button>
+
               <button
                 type="button"
                 role="tab"
@@ -215,24 +244,99 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
                 disabled={busy || paymentState === 'processing'}
               >
                 <span className="payment-tab-icon kaspi-badge">К</span>
-                <span>Kaspi QR / Pay</span>
+                <span>Kaspi QR</span>
               </button>
+
               <button
                 type="button"
                 role="tab"
-                aria-selected={method === 'pay'}
-                className={`payment-tab ${method === 'pay' ? 'active' : ''}`}
-                onClick={() => { setMethod('pay'); setClientError(''); }}
+                aria-selected={method === 'apple'}
+                className={`payment-tab ${method === 'apple' ? 'active' : ''}`}
+                onClick={() => { setMethod('apple'); setClientError(''); }}
                 disabled={busy || paymentState === 'processing'}
               >
-                <span className="payment-tab-icon"> / G</span>
-                <span>Apple / Google Pay</span>
+                <span className="payment-tab-icon"></span>
+                <span>Apple Pay</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={method === 'google'}
+                className={`payment-tab ${method === 'google' ? 'active' : ''}`}
+                onClick={() => { setMethod('google'); setClientError(''); }}
+                disabled={busy || paymentState === 'processing'}
+              >
+                <span className="payment-tab-icon" style={{color: '#4285f4', fontWeight: 900}}>G</span>
+                <span>Google Pay</span>
               </button>
             </div>
 
             {clientError && <div className="payment-alert" role="alert">{clientError}</div>}
 
-            {/* Форма 1: Банковская карта */}
+            {/* Блок отправки квитанции сразу на данные аккаунта */}
+            <div className="payment-receipt-box">
+              <label className="check payment-receipt-toggle">
+                <input
+                  type="checkbox"
+                  checked={sendReceipt}
+                  onChange={e => setSendReceipt(e.target.checked)}
+                />
+                <span>Отправить квитанцию и ваучер на бронирование</span>
+              </label>
+
+              {sendReceipt && (
+                <div className="receipt-account-info">
+                  {!useCustomContact ? (
+                    <div className="receipt-auto-details">
+                      <div className="receipt-contact-row">
+                        <Icon name="mail" size={15} />
+                        <span>Email из аккаунта: <strong>{accountEmail || user?.email || 'Загрузка…'}</strong></span>
+                      </div>
+                      {accountPhone && (
+                        <div className="receipt-contact-row">
+                          <Icon name="chat" size={15} />
+                          <span>WhatsApp: <strong>{accountPhone}</strong></span>
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        className="text-button receipt-change-btn"
+                        onClick={() => setUseCustomContact(true)}
+                      >
+                        Указать другие контакты
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="receipt-manual-inputs">
+                      <input
+                        type="email"
+                        className="payment-receipt-input"
+                        placeholder="Email для квитанции"
+                        value={customEmail}
+                        onChange={e => setCustomEmail(e.target.value)}
+                      />
+                      <input
+                        type="tel"
+                        className="payment-receipt-input"
+                        placeholder="WhatsApp (+7 ...)"
+                        value={customPhone}
+                        onChange={e => setCustomPhone(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="text-button"
+                        onClick={() => setUseCustomContact(false)}
+                      >
+                        Использовать данные аккаунта
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Способ 1: Банковская карта */}
             {method === 'card' && (
               <form className="payment-card-form" onSubmit={handleSubmit}>
                 <div className="card-mockup">
@@ -246,7 +350,7 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
                   <div className="card-mockup-bottom">
                     <div className="card-mockup-holder">
                       <small>Владелец</small>
-                      <span>{cardHolder || 'CARDHOLDER NAME'}</span>
+                      <span>{cardHolder || (user?.full_name ? user.full_name.toUpperCase() : 'CARDHOLDER NAME')}</span>
                     </div>
                     <div className="card-mockup-exp">
                       <small>Срок</small>
@@ -340,13 +444,13 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
               </form>
             )}
 
-            {/* Форма 2: Kaspi QR */}
+            {/* Способ 2: Kaspi QR */}
             {method === 'kaspi' && (
               <div className="payment-qr-view">
                 <div className="kaspi-qr-header">
                   <span className="kaspi-red-badge">Kaspi.kz</span>
                   <h3>Оплата через Kaspi QR</h3>
-                  <p>Отсканируйте QR-код в мобильном приложении Kaspi.kz для мгновенной оплаты</p>
+                  <p>Отсканируйте QR-код в мобильном приложении Kaspi.kz для оплаты</p>
                 </div>
 
                 <div className="kaspi-qr-box">
@@ -376,10 +480,6 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
                   <span className="kaspi-amount">{money(booking.total_amount, booking.currency)}</span>
                 </div>
 
-                <p className="kaspi-instructions">
-                  После сканирования подтвердите оплату в приложении
-                </p>
-
                 <div className="payment-actions">
                   <button type="button" className="btn-cancel" onClick={onClose} disabled={busy || paymentState === 'processing'}>
                     Отмена
@@ -391,18 +491,15 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
               </div>
             )}
 
-            {/* Форма 3: Apple Pay / Google Pay */}
-            {method === 'pay' && (
+            {/* Способ 3: Apple Pay */}
+            {method === 'apple' && (
               <div className="payment-fast-view">
                 <div className="fast-pay-card">
-                  <div className="fast-pay-icons">
-                    <span className="apple-badge"> Pay</span>
-                    <span className="google-badge">G Pay</span>
-                  </div>
-                  <h3>Быстрая оплата в 1 клик</h3>
-                  <p>Используйте карту, привязанную к вашему устройству или аккаунту Google / Apple</p>
+                  <div className="apple-badge-big"> Pay</div>
+                  <h3>Оплата через Apple Pay</h3>
+                  <p>Подтвердите платеж с помощью Face ID или Touch ID на вашем устройстве Apple</p>
                   <div className="fast-pay-total">
-                    <span>Итоговая сумма</span>
+                    <span>Сумма к оплате</span>
                     <strong>{money(booking.total_amount, booking.currency)}</strong>
                   </div>
                 </div>
@@ -411,8 +508,44 @@ export function PaymentModal({booking, onClose, onPay, busy}) {
                   <button type="button" className="btn-cancel" onClick={onClose} disabled={busy || paymentState === 'processing'}>
                     Отмена
                   </button>
-                  <button type="button" className="btn-pay apple-pay-btn" onClick={handleSubmit} disabled={busy || paymentState === 'processing'}>
-                    {busy || paymentState === 'processing' ? 'Авторизация биометрии…' : `Оплатить через  / G Pay`}
+                  <button
+                    type="button"
+                    className="btn-pay apple-pay-btn"
+                    onClick={handleSubmit}
+                    disabled={busy || paymentState === 'processing'}
+                  >
+                    {busy || paymentState === 'processing' ? 'Авторизация Face ID…' : ' Оплатить с Apple Pay'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Способ 4: Google Pay */}
+            {method === 'google' && (
+              <div className="payment-fast-view">
+                <div className="fast-pay-card">
+                  <div className="google-badge-big">
+                    <span style={{color: '#4285f4'}}>G</span> Pay
+                  </div>
+                  <h3>Оплата через Google Pay</h3>
+                  <p>Быстрая оплата картой, привязанной к вашему Google Аккаунту</p>
+                  <div className="fast-pay-total">
+                    <span>Сумма к оплате</span>
+                    <strong>{money(booking.total_amount, booking.currency)}</strong>
+                  </div>
+                </div>
+
+                <div className="payment-actions">
+                  <button type="button" className="btn-cancel" onClick={onClose} disabled={busy || paymentState === 'processing'}>
+                    Отмена
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-pay google-pay-btn"
+                    onClick={handleSubmit}
+                    disabled={busy || paymentState === 'processing'}
+                  >
+                    {busy || paymentState === 'processing' ? 'Авторизация…' : 'Оплатить через Google Pay'}
                   </button>
                 </div>
               </div>

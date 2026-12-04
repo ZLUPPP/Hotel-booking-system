@@ -313,6 +313,7 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
     {payingBooking && (
       <PaymentModal
         booking={payingBooking}
+        user={user}
         busy={busy}
         onClose={() => setPayingBooking(null)}
         onPay={outcome => pay(payingBooking, outcome)}

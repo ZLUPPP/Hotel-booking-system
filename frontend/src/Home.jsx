@@ -3,6 +3,7 @@ import {BookingCalendar} from './BookingCalendar';
 import {detailsFor} from './roomDetails';
 import {count, dateLabel, Feedback, Icon, image, Modal, money, stayLength} from './ui';
 import {RoomRating} from './Reviews';
+import {RoomCard} from './RoomCard';
 
 const roomType = room => detailsFor(room)[0];
 
@@ -42,33 +43,6 @@ export function Pagination({page, pending, onPage}) {
   </div>;
 }
 
-function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
-  const [title, photo, description] = detailsFor(room);
-  return <article className="room">
-    <div className="room-photo">
-      <img src={image(photo)} alt={`Пример интерьера категории «${title}»`} loading="lazy" width="900" height="600"/>
-      {!room.is_active && <span>Номер отключён</span>}
-    </div>
-    <div className="room-content">
-      <div className="room-info">
-        <span>Номер {room.number}</span>
-        <span><Icon name="guests" size={17}/> До {count(room.capacity, 'гостя', 'гостей', 'гостей')}</span>
-      </div>
-      <h3>{title}</h3>
-      <RoomRating room={room}/>
-      {description && <p className="room-description">{description}</p>}
-      <div className="room-rate">
-        <p className="price">{money(room.price_per_night, room.currency)} <small>/ ночь</small></p>
-        {searched && <p className="room-total">{money(room.total_amount, room.currency)} за весь период</p>}
-      </div>
-      <button className="room-action" disabled={pending || !room.is_active} onClick={() => selectRoom(room)}
-        aria-label={`${searched ? 'Забронировать' : 'Выбрать даты'}: номер ${room.number}`}>
-        {searched ? 'Забронировать' : 'Выбрать даты'}<Icon name="arrow" size={18}/>
-      </button>
-      {saveRoom && <RoomEditor room={room} busy={pending} save={body => saveRoom(room.id, body)}/>}
-    </div>
-  </article>;
-}
 
 const questions = [
   ['Как проверить, свободен ли номер?', 'Выберите даты заезда и выезда и укажите число гостей. В списке появятся номера, доступные на весь выбранный период.'],
