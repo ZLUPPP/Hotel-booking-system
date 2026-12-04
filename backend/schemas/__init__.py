@@ -143,11 +143,15 @@ def validate_dates(check_in, check_out):
         raise ValueError('Dates must be future dates spanning at least one night')
 
 
+ExtraCode = Literal['breakfast', 'transfer', 'spa']
+
+
 class BookingCreate(Input):
     room_id: UUID
     check_in: date
     check_out: date
     guest_count: int | None = Field(default=None, ge=1, le=2147483647)
+    extras: list[ExtraCode] = Field(default_factory=list)
 
     @model_validator(mode='after')
     def valid_dates(self):
@@ -162,6 +166,7 @@ class Booking(BaseModel):
     check_in: date
     check_out: date
     guest_count: int | None = None
+    extras: list[str] = Field(default_factory=list)
     status: str
     total_amount: Decimal
     currency: str

@@ -4,6 +4,7 @@ import {detailsFor} from './roomDetails';
 import {count, dateLabel, Feedback, Icon, image, Modal, money, stayLength} from './ui';
 import {RoomRating} from './Reviews';
 import {RoomCard} from './RoomCard';
+import {extraPrice, extraServices, extrasTotal} from './extras';
 import {translate} from './i18n';
 
 const roomType = room => detailsFor(room)[0];
@@ -172,7 +173,16 @@ export function Home({filters, setFilters, onSearch, searched, page, pending, lo
 
 export function BookingDialog({draft, user, pending, error, close, confirm}) {
   const {room, dates} = draft;
+  const [selectedExtras, setSelectedExtras] = useState(draft.extras || []);
   const nights = stayLength(dates.check_in, dates.check_out);
+  const extrasSum = extrasTotal(selectedExtras, room.currency);
+  const finalAmount = Number(room.total_amount) + extrasSum;
+
+  function toggleExtra(id) {
+    setSelectedExtras(current =>
+      current.includes(id) ? current.filter(item => item !== id) : [...current, id],
+    );
+  }
 
   return <Modal title={roomType(room)} onClose={close}>
     <p className="dialog-type">{translate('Номер')} {room.number}</p>
@@ -180,11 +190,39 @@ export function BookingDialog({draft, user, pending, error, close, confirm}) {
       <div><dt>{translate('Заезд')}</dt><dd>{dateLabel(dates.check_in, true)}</dd></div>
       <div><dt>{translate('Выезд')}</dt><dd>{dateLabel(dates.check_out, true)}</dd></div>
       <div><dt>{translate('Гости')}</dt><dd>{dates.capacity}</dd></div>
-      <div><dt>{translate('За')} {count(nights, 'ночь', 'ночи', 'ночей')}</dt><dd>{money(room.total_amount, room.currency)}</dd></div>
+      <div><dt>{translate('Проживание')} ({count(nights, 'ночь', 'ночи', 'ночей')})</dt><dd>{money(room.total_amount, room.currency)}</dd></div>
     </dl>
+
+    <div className="dialog-extras">
+      <p className="dialog-extras-title">{translate('Дополнительные услуги')}</p>
+      <div className="dialog-extras-list">
+        {extraServices.map(service => {
+          const checked = selectedExtras.includes(service.id);
+          return <label key={service.id} className={`dialog-extra-item ${checked ? 'is-selected' : ''}`}>
+            <input
+              type="checkbox"
+              checked={checked}
+              disabled={pending}
+              onChange={() => toggleExtra(service.id)}
+            />
+            <span className="dialog-extra-info">
+              <strong>{translate(service.title)}</strong>
+              <small>{translate(service.description)}</small>
+            </span>
+            <span className="dialog-extra-price">+{money(extraPrice(service, room.currency), room.currency)}</span>
+          </label>;
+        })}
+      </div>
+    </div>
+
+    <div className="dialog-total-row">
+      <span>{translate('Итого к оплате')}</span>
+      <strong>{money(finalAmount, room.currency)}</strong>
+    </div>
+
     <Feedback error={error}/>
-    {!user && <p className="dialog-hint">{translate('Войдите или создайте аккаунт. Выбранный номер и даты сохранятся.')}</p>}
-    <button className="primary dialog-confirm" onClick={confirm} disabled={pending}>
+    {!user && <p className="dialog-hint">{translate('Войдите или создайте аккаунт. Выбранный номер, даты и услуги сохранятся.')}</p>}
+    <button className="primary dialog-confirm" onClick={() => confirm(selectedExtras)} disabled={pending}>
       {translate(pending ? 'Создаём бронь…' : user ? 'Подтвердить бронирование' : 'Войти и продолжить')} <Icon name="arrow" size={18}/>
     </button>
   </Modal>;

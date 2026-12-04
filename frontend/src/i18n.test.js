@@ -15,4 +15,16 @@ test('offers Russian, English and Kazakh and translates profile sections', () =>
   assert.equal(translate('Забыли пароль?', 'kk'), 'Құпиясөзді ұмыттыңыз ба?');
   assert.equal(translate('Изменить пароль', 'en'), 'Change password');
   assert.equal(translate('Изменить пароль', 'kk'), 'Құпиясөзді өзгерту');
+  assert.equal(translate('Дополнительные услуги', 'en'), 'Additional services');
+  assert.equal(translate('Дополнительные услуги', 'kk'), 'Қосымша қызметтер');
+  assert.equal(translate('Завтрак (шведский стол / в номер)', 'en'), 'Breakfast (buffet / in-room)');
+  assert.equal(translate('Завтрак (шведский стол / в номер)', 'kk'), 'Таңғы ас (швед үстелі / бөлмеге)');
+  assert.equal(translate('Трансфер из/в аэропорт', 'en'), 'Airport transfer');
+  assert.equal(translate('SPA-зона / сауна / массаж', 'kk'), 'SPA-аймақ / сауна / массаж');
+  assert.equal(translate('Итого к оплате', 'en'), 'Total to pay');
+  assert.equal(translate('Итого к оплате', 'kk'), 'Төлем сомасы');
+  assert.equal(translate('Оплата через Apple Pay', 'en'), 'Pay with Apple Pay');
+  assert.equal(translate('Оплата через Google Pay', 'kk'), 'Google Pay арқылы төлеу');
+  assert.equal(translate('Площадь', 'en'), 'Area');
+  assert.equal(translate('Площадь', 'kk'), 'Ауданы');
 });

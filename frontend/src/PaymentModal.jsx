@@ -289,7 +289,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                   checked={sendReceipt}
                   onChange={e => setSendReceipt(e.target.checked)}
                 />
-                <span>Отправить квитанцию и ваучер на бронирование</span>
+                <span>{translate('Отправить квитанцию и ваучер на бронирование')}</span>
               </label>
 
               {sendReceipt && (
@@ -298,7 +298,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                     <div className="receipt-auto-details">
                       <div className="receipt-contact-row">
                         <Icon name="mail" size={15} />
-                        <span>Email из аккаунта: <strong>{accountEmail || user?.email || 'Загрузка…'}</strong></span>
+                        <span>{translate('Email из аккаунта:')} <strong>{accountEmail || user?.email || translate('Загрузка…')}</strong></span>
                       </div>
                       {accountPhone && (
                         <div className="receipt-contact-row">
@@ -311,7 +311,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                         className="text-button receipt-change-btn"
                         onClick={() => setUseCustomContact(true)}
                       >
-                        Указать другие контакты
+                        {translate('Указать другие контакты')}
                       </button>
                     </div>
                   ) : (
@@ -319,7 +319,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                       <input
                         type="email"
                         className="payment-receipt-input"
-                        placeholder="Email для квитанции"
+                        placeholder={translate('Email для квитанции')}
                         value={customEmail}
                         onChange={e => setCustomEmail(e.target.value)}
                       />
@@ -335,7 +335,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                         className="text-button"
                         onClick={() => setUseCustomContact(false)}
                       >
-                        Использовать данные аккаунта
+                        {translate('Использовать данные аккаунта')}
                       </button>
                     </div>
                   )}

@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {detailsFor} from './roomDetails';
 import {count, dateLabel, Icon, image, money, stayLength, today} from './ui';
 import {Stars} from './Reviews';
+import {extraTitle} from './extras';
 import {currentLanguage, translate} from './i18n';
 import './booking-card.css';
 
@@ -88,6 +89,10 @@ export function BookingCard({booking: b, user, busy, onCancel, onPay, onHistory,
           <div><dt>{translate('Гости')}</dt><dd>{b.guest_count == null ? translate('Не указано') : count(b.guest_count, 'гость', 'гостя', 'гостей')}</dd></div>
           <div><dt>{translate('Проживание')}</dt><dd>{nights}</dd></div>
         </dl>
+        {b.extras?.length > 0 && <div className="booking-extras">
+          <span>{translate('Дополнительные услуги:')}</span>
+          <ul>{b.extras.map(code => <li key={code}>{translate(extraTitle(code))}</li>)}</ul>
+        </div>}
       </div>
       <div className="booking-sidebar">
         <StayCalendar start={b.check_in} end={b.check_out}/>

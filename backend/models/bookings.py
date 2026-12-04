@@ -1,5 +1,5 @@
 import sqlalchemy
-from sqlalchemy.dialects.postgresql import ExcludeConstraint
+from sqlalchemy.dialects.postgresql import ExcludeConstraint, JSONB
 
 from backend.core import db
 
@@ -43,6 +43,12 @@ Bookings = sqlalchemy.Table(
         nullable=False,
     ),
     sqlalchemy.Column('guest_count', sqlalchemy.Integer(), nullable=True),
+    sqlalchemy.Column(
+        'extras',
+        JSONB(astext_type=sqlalchemy.Text()),
+        server_default=sqlalchemy.text("'[]'::jsonb"),
+        nullable=False,
+    ),
     sqlalchemy.Column(
         'total_amount',
         sqlalchemy.Numeric(precision=12, scale=2),

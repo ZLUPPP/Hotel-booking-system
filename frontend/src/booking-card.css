@@ -64,3 +64,8 @@
   .booking-card-body { grid-template-columns: minmax(0, 1fr); }
   .booking-image img { height: clamp(160px, 48vw, 245px); }
 }
+
+.booking-extras { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.booking-extras span { font-size: .84rem; color: var(--muted); font-weight: 600; }
+.booking-extras ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.booking-extras li { font-size: .82rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f4efe9; border: 1px solid var(--line); }

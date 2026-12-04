@@ -322,15 +322,16 @@ function App() {
     });
   }
 
-  function confirmBooking() {
+  function confirmBooking(extras = []) {
     if (!user) {
+      setDraft(current => current ? {...current, extras} : current);
       openAuth();
       return;
     }
     run(async () => {
       const {room, dates} = draft;
       await api('/bookings', {method: 'POST', body: {
-        room_id: room.id, check_in: dates.check_in, check_out: dates.check_out, guest_count: Number(dates.capacity),
+        room_id: room.id, check_in: dates.check_in, check_out: dates.check_out, guest_count: Number(dates.capacity), extras,
       }});
       setCreated(true);
       setSearchResult(null);

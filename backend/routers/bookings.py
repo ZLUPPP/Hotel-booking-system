@@ -1,6 +1,7 @@
 from uuid import UUID
 from decimal import Decimal
 from backend.core.errors import ApiError
+from backend.core.extras import extras_total, normalize_extras
 import sqlalchemy as sa
 from fastapi import APIRouter, HTTPException
 from backend.models import Rooms, Bookings
@@ -33,11 +34,16 @@ async def create(body: BookingCreate, db: DB, user: User):
             raise HTTPException(422, 'Guest count exceeds room capacity')
         if await db.fetch_one(overlapping_bookings(body.room_id, body.check_in, body.check_out)):
             raise ApiError(409, 'room_unavailable', 'Room unavailable for these dates')
-        amount = room['price_per_night'] * (body.check_out - body.check_in).days
+        extras = normalize_extras(body.extras)
+        amount = (
+            room['price_per_night'] * (body.check_out - body.check_in).days
+            + extras_total(extras, room['currency'])
+        )
         if amount > Decimal('9999999999.99'):
             raise HTTPException(422, 'Booking amount exceeds supported limit')
+        values = body.model_dump(exclude={'extras'})
         return dict(await db.fetch_one(Bookings.insert().values(
-            **body.model_dump(), guest_id=user['id'], total_amount=amount,
+            **values, extras=extras, guest_id=user['id'], total_amount=amount,
             currency=room['currency'], status='pending').returning(*Bookings.c)))
 
 

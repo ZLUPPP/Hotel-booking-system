@@ -4,6 +4,7 @@ import {count, Icon, image, Modal, money} from './ui';
 import {RoomRating} from './Reviews';
 import {RoomEditor} from './Home';
 import {api} from './api';
+import {translate} from './i18n';
 import './room-card.css';
 
 const amenityPresets = {
@@ -201,7 +202,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
             height="600"
           />
           {!room.is_active ? (
-            <span className="room-card-badge is-inactive">Номер отключён</span>
+            <span className="room-card-badge is-inactive">{translate('Номер отключён')}</span>
           ) : (
             <span className="room-card-badge">№ {room.number}</span>
           )}
@@ -212,8 +213,8 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
               type="button"
               className={`room-card-ctrl-btn ${calendarOpen ? 'is-active' : ''}`}
               onClick={fetchAvailability}
-              aria-label="Календарь свободных дат на 2 недели"
-              title="Доступность на ближайшие 2 недели"
+              aria-label={translate('Календарь свободных дат на 2 недели')}
+              title={translate('Доступность на ближайшие 2 недели')}
             >
               <Icon name="calendar" size={18} />
             </button>
@@ -223,8 +224,8 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
               type="button"
               className={`room-card-ctrl-btn ${isFavorite ? 'is-fav' : ''}`}
               onClick={toggleFavorite}
-              aria-label={isFavorite ? 'Удалить из избранного' : 'Добавить в избранное'}
-              title={isFavorite ? 'В избранном' : 'Добавить в избранное'}
+              aria-label={translate(isFavorite ? 'Удалить из избранного' : 'Добавить в избранное')}
+              title={translate(isFavorite ? 'В избранном' : 'Добавить в избранное')}
             >
               <Icon name="heart" size={18} />
             </button>
@@ -234,19 +235,19 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
           {calendarOpen && (
             <div className="room-card-calendar-popover" onClick={e => e.stopPropagation()}>
               <div className="calendar-popover-head">
-                <span>Календарь на 14 дней</span>
+                <span>{translate('Календарь на 14 дней')}</span>
                 <button
                   type="button"
                   className="calendar-popover-close"
                   onClick={() => setCalendarOpen(false)}
-                  aria-label="Закрыть календарь"
+                  aria-label={translate('Закрыть календарь')}
                 >
                   <Icon name="close" size={16} />
                 </button>
               </div>
 
               {calendarLoading ? (
-                <div className="calendar-popover-loading">Проверяем доступность дат…</div>
+                <div className="calendar-popover-loading">{translate('Проверяем доступность дат…')}</div>
               ) : (
                 <div className="calendar-popover-days">
                   {fortnight.slice(0, 14).map(d => {
@@ -255,7 +256,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
                       <div
                         key={d.iso}
                         className={`calendar-popover-day ${isBusy ? 'is-busy' : 'is-free'}`}
-                        title={`${d.iso}: ${isBusy ? 'Занято' : 'Свободно'}`}
+                        title={`${d.iso}: ${translate(isBusy ? 'Занято' : 'Свободно')}`}
                       >
                         <span className="popover-day-name">{d.dayName}</span>
                         <span className="popover-day-num">{d.dayNumber}</span>
@@ -266,8 +267,8 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
                 </div>
               )}
               <div className="calendar-popover-legend">
-                <span><i className="dot free" /> Свободно</span>
-                <span><i className="dot busy" /> Занято</span>
+                <span><i className="dot free" /> {translate('Свободно')}</span>
+                <span><i className="dot busy" /> {translate('Занято')}</span>
               </div>
             </div>
           )}
@@ -276,22 +277,22 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
         {/* Только самая важная информация на карточке */}
         <div className="room-content room-card-content">
           <div className="room-info room-card-info">
-            <span className="room-card-number">Номер {room.number}</span>
+            <span className="room-card-number">{translate('Номер')} {room.number}</span>
             <span className="room-card-capacity">
-              <Icon name="guests" size={16} /> До {count(room.capacity, 'гостя', 'гостей', 'гостей')}
+              <Icon name="guests" size={16} /> {translate('До')} {count(room.capacity, 'гостя', 'гостей', 'гостей')}
             </span>
           </div>
 
-          <h3 className="room-card-title">{title}</h3>
+          <h3 className="room-card-title">{translate(title)}</h3>
           <RoomRating room={room} />
 
           <div className="room-rate room-card-rate">
             <p className="price room-card-price">
-              {money(room.price_per_night, room.currency)} <small>/ ночь</small>
+              {money(room.price_per_night, room.currency)} <small>/ {translate('ночь')}</small>
             </p>
             {searched && (
               <p className="room-total room-card-total">
-                {money(room.total_amount, room.currency)} за весь период
+                {money(room.total_amount, room.currency)} {translate('за весь период')}
               </p>
             )}
           </div>
@@ -305,9 +306,9 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
                 e.stopPropagation();
                 selectRoom(room);
               }}
-              aria-label={`${searched ? 'Забронировать' : 'Выбрать даты'}: номер ${room.number}`}
+              aria-label={`${translate(searched ? 'Забронировать' : 'Выбрать даты')}: ${translate('номер')} ${room.number}`}
             >
-              {searched ? 'Забронировать' : 'Выбрать даты'}
+              {translate(searched ? 'Забронировать' : 'Выбрать даты')}
               <Icon name="arrow" size={18} />
             </button>
           </div>
@@ -323,7 +324,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
       {/* Модальное окно: вся подробная информация открывается только при входе в номер */}
       {showModal && (
         <Modal
-          title={`${title} · Номер ${room.number}`}
+          title={`${translate(title)} · ${translate('Номер')} ${room.number}`}
           className="room-details-dialog"
           onClose={() => setShowModal(false)}
         >
@@ -377,37 +378,37 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
               )}
             </div>
 
-            {description && <p className="room-modal-desc">{description}</p>}
+            {description && <p className="room-modal-desc">{translate(description)}</p>}
 
             {/* Идеально ровные карточки характеристик */}
             <div className="room-modal-specs">
               <div className="room-modal-spec">
-                <span className="room-modal-spec-label">Площадь</span>
+                <span className="room-modal-spec-label">{translate('Площадь')}</span>
                 <span className="room-modal-spec-val">{specs.area}</span>
               </div>
               <div className="room-modal-spec">
-                <span className="room-modal-spec-label">Спальные места</span>
-                <span className="room-modal-spec-val">{specs.beds}</span>
+                <span className="room-modal-spec-label">{translate('Спальные места')}</span>
+                <span className="room-modal-spec-val">{translate(specs.beds)}</span>
               </div>
               <div className="room-modal-spec">
-                <span className="room-modal-spec-label">Расположение</span>
-                <span className="room-modal-spec-val">{specs.floor}</span>
+                <span className="room-modal-spec-label">{translate('Расположение')}</span>
+                <span className="room-modal-spec-val">{translate(specs.floor)}</span>
               </div>
               <div className="room-modal-spec">
-                <span className="room-modal-spec-label">Вместимость</span>
+                <span className="room-modal-spec-label">{translate('Вместимость')}</span>
                 <span className="room-modal-spec-val">
-                  До {count(room.capacity, 'гостя', 'гостей', 'гостей')}
+                  {translate('До')} {count(room.capacity, 'гостя', 'гостей', 'гостей')}
                 </span>
               </div>
             </div>
 
             <div className="room-modal-amenities">
-              <h4>Удобства и оснащение категории</h4>
+              <h4>{translate('Удобства и оснащение категории')}</h4>
               <div className="room-modal-amenities-list">
                 {amenities.map(item => (
                   <div key={item} className="room-modal-amenity-item">
                     <Icon name="check" size={16} />
-                    <span>{item}</span>
+                    <span>{translate(item)}</span>
                   </div>
                 ))}
               </div>
@@ -416,11 +417,11 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
             <div className="room-modal-footer">
               <div>
                 <p className="price">
-                  {money(room.price_per_night, room.currency)} <small>/ ночь</small>
+                  {money(room.price_per_night, room.currency)} <small>/ {translate('ночь')}</small>
                 </p>
                 {searched && (
                   <p className="room-total">
-                    {money(room.total_amount, room.currency)} за весь период
+                    {money(room.total_amount, room.currency)} {translate('за весь период')}
                   </p>
                 )}
               </div>
@@ -433,7 +434,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
                   selectRoom(room);
                 }}
               >
-                {searched ? 'Забронировать' : 'Выбрать даты'} <Icon name="arrow" size={17} />
+                {translate(searched ? 'Забронировать' : 'Выбрать даты')} <Icon name="arrow" size={17} />
               </button>
             </div>
           </div>
