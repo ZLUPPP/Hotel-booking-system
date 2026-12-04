@@ -535,3 +535,105 @@ dialog.payment-dialog .dialog-heading h2 {
 .payment-failed-info strong {
   color: #c27803;
 }
+
+/* Блок отправки квитанции на основе данных аккаунта */
+.payment-receipt-box {
+  background: #f7f6f2;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 14px 0 16px;
+  text-align: left;
+}
+
+.payment-receipt-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.receipt-account-info {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.receipt-auto-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #555;
+}
+
+.receipt-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.receipt-contact-row strong {
+  color: var(--ink);
+}
+
+.receipt-change-btn {
+  font-size: 0.76rem;
+  color: var(--wine);
+  text-align: left;
+  padding: 2px 0;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.receipt-manual-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.receipt-sent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eef7ee;
+  color: #1f6b32;
+  border: 1px solid #c8e6c9;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-top: 14px;
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+/* Бейджи для Apple Pay и Google Pay */
+.apple-badge-big {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.google-badge-big {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #222222;
+  margin-bottom: 10px;
+}
+
+.btn-pay.google-pay-btn {
+  background: #ffffff;
+  color: #1f1f1f;
+  border: 1px solid #dadce0;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3);
+  font-weight: 700;
+}
+
+.btn-pay.google-pay-btn:hover {
+  background: #f8f9fa;
+  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.4);
+}
