@@ -1,32 +1,38 @@
 flowchart LR
   visitor[Visitor]
   guest[Registered guest]
+  receptionist[Receptionist]
   admin[Administrator]
   subgraph system[Qonaq Hotel booking system]
     browse((Browse rooms))
     search((Search availability))
     auth((Register / sign in))
-    booking((Create / cancel booking))
+    create((Create booking))
+    cancel((Cancel booking))
     payment((Simulate payment))
     profile((Manage profile / password))
     save((Save a room))
     review((Review completed stay))
-    history((View bookings / payments))
+    history((View all bookings / payment history))
     inventory((Manage room inventory))
-    roles((Manage roles / access))
-    reports((Occupancy / CSV reports))
+    roles((Manage user roles / access))
+    reports((View occupancy / export CSV))
   end
   visitor --- browse
   visitor --- search
   visitor --- auth
   guest --- browse
   guest --- search
-  guest --- booking
+  guest --- create
+  guest --- cancel
   guest --- payment
   guest --- profile
   guest --- save
   guest --- review
   guest --- history
+  receptionist --- cancel
+  receptionist --- history
+  admin --- cancel
   admin --- history
   admin --- inventory
   admin --- roles
