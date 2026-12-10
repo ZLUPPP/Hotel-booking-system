@@ -1,0 +1,60 @@
+erDiagram
+  GUESTS ||--o{ BOOKINGS : makes
+  ROOMS ||--o{ BOOKINGS : reserved_for
+  BOOKINGS ||--o{ PAYMENTS : payment_attempts
+  BOOKINGS ||--o| REVIEWS : may_receive
+  GUESTS ||--o{ REVIEWS : writes
+  ROOMS ||--o{ REVIEWS : receives
+
+  GUESTS {
+    uuid id PK
+    string email UK
+    string password_hash
+    string full_name
+    string display_name
+    string phone
+    date birth_date
+    string citizenship
+    string gender
+    string address
+    enum role
+    boolean is_active
+  }
+  ROOMS {
+    uuid id PK
+    string number UK
+    string room_type
+    int capacity
+    decimal price_per_night
+    string currency
+    boolean is_active
+  }
+  BOOKINGS {
+    uuid id PK
+    uuid guest_id FK
+    uuid room_id FK
+    date check_in
+    date check_out
+    enum status
+    int guest_count
+    json extras
+    decimal total_amount
+    string currency
+  }
+  PAYMENTS {
+    uuid id PK
+    uuid booking_id FK
+    uuid idempotency_key UK
+    decimal amount
+    string currency
+    enum status
+    string method
+  }
+  REVIEWS {
+    uuid id PK
+    uuid booking_id FK_UK
+    uuid room_id FK
+    uuid guest_id FK
+    int rating
+    string comment
+  }

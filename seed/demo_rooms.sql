@@ -1,3 +1,4 @@
+-- Idempotent local demo data for an empty room catalogue.
 INSERT INTO rooms (number, room_type, capacity, price_per_night, currency)
 VALUES
     ('101', 'standard', 2, 29000, 'KZT'),

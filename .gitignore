@@ -12,7 +12,6 @@ htmlcov/
 # Local reports, UML diagrams and PDF rendering artifacts
 /docs/INDIVIDUAL_REPORT_SACHKOV_ILYA.md
 /docs/USER_FLOW_TEST_REPORT.md
-/docs/diagrams/
 /docs/generate_individual_pdf.py
 /docs/generate_behavioral_uml.py
 /output/pdf/

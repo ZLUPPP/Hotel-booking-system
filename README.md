@@ -17,7 +17,9 @@ FastAPI + PostgreSQL + SQLAlchemy Core + databases (asyncpg).
 docker run --rm python:3.14-slim python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-Вставьте результат в `JWT_SECRET` файла `.env`. Существующий приватный секрет сохраните.
+Вставьте результат в `JWT_SECRET` файла `.env`. Для локального запуска также задайте
+`POSTGRES_PASSWORD` и тот же пароль в части `POSTGRES_URL` после `hotel:`.
+Используйте отдельный случайный пароль; не публикуйте `.env`.
 Затем запустите **базу, миграции, backend и frontend** одной командой:
 
 ```bash
@@ -31,11 +33,11 @@ docker compose up -d --build
 Чтобы заполнить пустой каталог шестью демонстрационными номерами, выполните в PowerShell:
 
 ```powershell
-Get-Content backend/demo_rooms.sql -Raw | docker compose exec -T db psql -U hotel -d hotel -v ON_ERROR_STOP=1
+Get-Content seed/demo_rooms.sql -Raw | docker compose exec -T db psql -U hotel -d hotel -v ON_ERROR_STOP=1
 ```
 
-В Bash передайте файл через перенаправление `< backend/demo_rooms.sql`. Повторный запуск
-пропускает номера, которые уже есть в каталоге.
+В Bash используйте `docker compose exec -T db psql -U hotel -d hotel -v ON_ERROR_STOP=1 < seed/demo_rooms.sql`.
+Повторный запуск пропускает номера, которые уже есть в каталоге.
 
 Если порт занят, задайте `BACKEND_PORT` и/или `FRONTEND_PORT` в `.env`
 (например, `BACKEND_PORT=18000`) и повторите запуск. Используйте выбранный порт в URL.
@@ -92,7 +94,29 @@ backend/
   models/               # sqlalchemy.Table и общие запросы
   routers/              # endpoints
   tests/
+frontend/
+  src/                  # React application and shared translations
+seed/
+  demo_rooms.sql        # idempotent sample room data
+docs/
+  PROJECT_ANALYSIS.md   # aim, objectives, competitors, SWOT
+  diagrams/             # use-case and ER diagrams (PNG + Mermaid)
+AI_USAGE.md             # AI assistance and team verification notes
+.env.example            # configuration placeholders; copy to ignored .env
+.gitignore              # excludes local secrets, environments, and build outputs
 ```
+
+The backend is split into configuration/database, authentication middleware,
+SQLAlchemy models, API routers, migrations, and tests. The frontend contains the
+React guest and staff interfaces, search, profile, booking, review, payment-demo,
+language/currency, and administration flows. Payment is simulated; no real card
+details are processed.
+
+The assignment analysis and evidence are in [docs/PROJECT_ANALYSIS.md](docs/PROJECT_ANALYSIS.md).
+The readable diagrams are [use-case](docs/diagrams/use-case.png) and
+[ER](docs/diagrams/er-diagram.png); editable Mermaid sources sit beside them.
+Demo room data is in [seed/demo_rooms.sql](seed/demo_rooms.sql). Configuration
+keys and local startup steps are documented in this README and `.env.example`.
 
 Все команды ниже выполняются **из корня проекта**. Требуются Python 3.11+
 и запущенный Docker Desktop с Linux containers.
@@ -117,7 +141,8 @@ docker compose up -d db
 ```
 
 Swagger: http://localhost:8000/docs. Health: `/health/live`, `/health/ready`.
-PostgreSQL опубликован на `127.0.0.1:15432`. Пароль compose предназначен для локальной разработки.
+PostgreSQL опубликован на `127.0.0.1:15432`. Compose читает пароль из `POSTGRES_PASSWORD`.
+Задайте одинаковое локальное значение в `POSTGRES_PASSWORD` и пароле внутри `POSTGRES_URL`.
 Подключение открывается в lifespan приложения и закрывается при остановке.
 Без подключения get_session() выдаёт RuntimeError. Внутри приложения все запросы асинхронные.
 Alembic использует синхронный psycopg с теми же реквизитами.
@@ -134,11 +159,12 @@ Alembic использует синхронный psycopg с теми же ре�
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Для интеграционных тестов создайте отдельную БД (createdb — однократно):
+Для интеграционных тестов создайте отдельную БД (createdb — однократно). Перед командами
+задайте `POSTGRES_PASSWORD` в окружении равным локальному значению из `.env`:
 
 ```powershell
 docker compose exec -T db createdb -U hotel hotel_test
-$env:POSTGRES_URL = 'postgresql+asyncpg://hotel:hotel@127.0.0.1:15432/hotel_test'
+$env:POSTGRES_URL = "postgresql+asyncpg://hotel:$($env:POSTGRES_PASSWORD)@127.0.0.1:15432/hotel_test"
 .\.venv\Scripts\python.exe -m alembic -c backend/alembic.ini upgrade head
 $env:TEST_DATABASE_URL = $env:POSTGRES_URL
 .\.venv\Scripts\python.exe -m pytest -q
@@ -213,12 +239,13 @@ docker compose up -d db
 .venv/bin/python -m uvicorn backend.main:app --reload
 ```
 
-Для API-тестов используется отдельная база:
+Для API-тестов используется отдельная база. Перед командами экспортируйте
+`POSTGRES_PASSWORD` со значением из `.env`:
 
 ```bash
 docker compose exec -T db createdb -U hotel hotel_test
-POSTGRES_URL=postgresql+asyncpg://hotel:hotel@127.0.0.1:15432/hotel_test .venv/bin/python -m alembic -c backend/alembic.ini upgrade head
-TEST_DATABASE_URL=postgresql+asyncpg://hotel:hotel@127.0.0.1:15432/hotel_test .venv/bin/python -m pytest -q
+POSTGRES_URL="postgresql+asyncpg://hotel:${POSTGRES_PASSWORD}@127.0.0.1:15432/hotel_test" .venv/bin/python -m alembic -c backend/alembic.ini upgrade head
+TEST_DATABASE_URL="postgresql+asyncpg://hotel:${POSTGRES_PASSWORD}@127.0.0.1:15432/hotel_test" .venv/bin/python -m pytest -q
 ```
 
 Проверка реализации: 30 тестов прошли на PostgreSQL 17; React production build прошёл.

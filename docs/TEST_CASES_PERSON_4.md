@@ -345,7 +345,7 @@ source .venv/bin/activate  # Для macOS/Linux
 # или .\.venv\Scripts\Activate.ps1  # Для Windows
 
 # 2. Установка переменной тестовой БД
-export TEST_DATABASE_URL="postgresql+asyncpg://hotel:hotel@127.0.0.1:15432/hotel_test"
+export TEST_DATABASE_URL="postgresql+asyncpg://hotel:${POSTGRES_PASSWORD}@127.0.0.1:15432/hotel_test"
 
 # 3. Запуск 15 тестов модуля Booking & Payment
 pytest backend/tests/test_bookings_payments.py -v

@@ -4,7 +4,7 @@ x-backend: &backend
     context: .
     dockerfile: backend/Dockerfile
   environment:
-    POSTGRES_URL: postgresql+asyncpg://hotel:hotel@db:5432/hotel
+    POSTGRES_URL: postgresql+asyncpg://hotel:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/hotel
     JWT_SECRET: ${JWT_SECRET:?Set a private JWT_SECRET in .env; see README.md}
     JWT_ISSUER: ${JWT_ISSUER:-hotel-booking}
     JWT_AUDIENCE: ${JWT_AUDIENCE:-hotel-api}
@@ -25,7 +25,7 @@ services:
     environment:
       POSTGRES_DB: hotel
       POSTGRES_USER: hotel
-      POSTGRES_PASSWORD: hotel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     ports:
       - "127.0.0.1:15432:5432"
     volumes:
