@@ -1,7 +1,7 @@
 flowchart LR
   visitor[Visitor]
   guest[Registered guest]
-  staff[Staff / Administrator]
+  admin[Administrator]
   subgraph system[Qonaq Hotel booking system]
     browse((Browse rooms))
     search((Search availability))
@@ -27,7 +27,7 @@ flowchart LR
   guest --- save
   guest --- review
   guest --- history
-  staff --- history
-  staff --- inventory
-  staff --- roles
-  staff --- reports
+  admin --- history
+  admin --- inventory
+  admin --- roles
+  admin --- reports
