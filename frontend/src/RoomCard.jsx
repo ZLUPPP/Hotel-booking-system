@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState} from 'react';
 import {detailsFor, specsFor} from './roomDetails';
 import {capacityLabel, Icon, image, Modal, money} from './ui';
 import {RoomRating} from './Reviews';
@@ -70,12 +70,12 @@ function getNextFortnightDays() {
   return days;
 }
 
-export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
+export function RoomCard({room, searched, selectRoom, saveRoom, pending, favoriteIds, onToggleFavorite}) {
   const [title, photo, description] = detailsFor(room);
   const specs = specsFor(room);
   const [showModal, setShowModal] = useState(false);
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const isFavorite = favoriteIds.includes(room.id);
 
   // Календарь доступности на 2 недели
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -84,36 +84,6 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
   const [calendarFetched, setCalendarFetched] = useState(false);
 
   const fortnight = getNextFortnightDays();
-
-  useEffect(() => {
-    try {
-      const favs = JSON.parse(localStorage.getItem('qonaq.favorite-rooms') || '[]');
-      setIsFavorite(favs.includes(room.id));
-    } catch {
-      setIsFavorite(false);
-    }
-
-    const handler = event => {
-      if (Array.isArray(event.detail)) {
-        setIsFavorite(event.detail.includes(room.id));
-      }
-    };
-    window.addEventListener('qonaq-favorites-changed', handler);
-    return () => window.removeEventListener('qonaq-favorites-changed', handler);
-  }, [room.id]);
-
-  function toggleFavorite(e) {
-    e.stopPropagation();
-    try {
-      const favs = JSON.parse(localStorage.getItem('qonaq.favorite-rooms') || '[]');
-      const next = isFavorite ? favs.filter(id => id !== room.id) : [...favs, room.id];
-      localStorage.setItem('qonaq.favorite-rooms', JSON.stringify(next));
-      setIsFavorite(!isFavorite);
-      window.dispatchEvent(new CustomEvent('qonaq-favorites-changed', {detail: next}));
-    } catch {
-      // ignore
-    }
-  }
 
   // Загрузка занятости на 14 дней
   async function fetchAvailability(e) {
@@ -223,7 +193,8 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
             <button
               type="button"
               className={`room-card-ctrl-btn ${isFavorite ? 'is-fav' : ''}`}
-              onClick={toggleFavorite}
+              aria-pressed={isFavorite}
+              onClick={event => {event.stopPropagation(); onToggleFavorite(room.id);}}
               aria-label={translate(isFavorite ? 'Удалить из избранного' : 'Добавить в избранное')}
               title={translate(isFavorite ? 'В избранном' : 'Добавить в избранное')}
             >

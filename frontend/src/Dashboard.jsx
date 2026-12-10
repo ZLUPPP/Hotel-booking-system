@@ -60,8 +60,20 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
 
   useEffect(() => {
     if (view !== 'profile' || profilePanel !== 'favorites' || profileRoomsLoaded) return;
-    api('/rooms?limit=100&offset=0').then(result => setProfileRooms(result.items)).catch(err => setError(err.message))
-      .finally(() => setProfileRoomsLoaded(true));
+    let active = true;
+    async function loadRooms() {
+      const rooms = [];
+      let page;
+      do {
+        page = await api(`/rooms?limit=100&offset=${rooms.length}`);
+        if (!active) return;
+        rooms.push(...page.items);
+      } while (page.items.length && rooms.length < page.total);
+      setProfileRooms(rooms);
+      setProfileRoomsLoaded(true);
+    }
+    loadRooms().catch(err => {if (active) setError(err.message);});
+    return () => {active = false;};
   }, [view, profilePanel, profileRoomsLoaded]);
 
   useEffect(() => {
@@ -116,7 +128,7 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
       // Показываем только сохранённые номера, а не весь каталог.
       const favoriteRooms = profileRooms.filter(room => favoriteIds.includes(room.id));
       return <>
-        {!profileRoomsLoaded ? <p role="status">{translate('Загружаем номера…')}</p> :
+        {!profileRoomsLoaded && error ? <Feedback error={error}/> : !profileRoomsLoaded ? <p role="status">{translate('Загружаем номера…')}</p> :
           favoriteRooms.length === 0 ? <div className="profile-empty-state">
             <Icon name="heart" size={25}/>
             <strong>{translate('Пока нет избранных номеров')}</strong>

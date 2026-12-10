@@ -194,7 +194,7 @@ export function MyReviews({onBookings}) {
     {!items && !error && <p role="status">{translate('Загружаем отзывы…')}</p>}
     {items && !items.length && <div className="profile-empty-state"><Icon name="chat" size={25}/>
       <strong>{translate('Пока нет опубликованных отзывов')}</strong>
-      <span>{translate('После завершённой поездки откройте «Мои бронирования» и нажмите «Оставить отзыв».')}</span></div>}
+      <span>{translate('В день выезда или позже откройте свою подтверждённую бронь и нажмите «Оставить отзыв».')}</span></div>}
     {items && items.length > 0 && <div className="my-review-list">{items.map(item => <article className="my-review" key={item.id}>
       <div className="review-head"><strong>{translate(detailsFor({room_type: item.room_type})[0])} · {translate('номер')} {item.room_number}</strong>
         <time dateTime={item.updated_at}>{dayLabel(item.updated_at)}</time></div>
