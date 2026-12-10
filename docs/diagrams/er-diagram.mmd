@@ -5,6 +5,7 @@ erDiagram
   BOOKINGS ||--o| REVIEWS : may_receive
   GUESTS ||--o{ REVIEWS : writes
   ROOMS ||--o{ REVIEWS : receives
+  %% reviews.booking_id is both a foreign key and unique (at most one review per booking).
 
   GUESTS {
     uuid id PK
@@ -52,7 +53,7 @@ erDiagram
   }
   REVIEWS {
     uuid id PK
-    uuid booking_id FK_UK
+    uuid booking_id FK
     uuid room_id FK
     uuid guest_id FK
     int rating
