@@ -24,6 +24,7 @@ export function setToken(value) {
 }
 
 function errorMessage(path, status, code) {
+  if (code === 'room_has_bookings') return translate('У номера есть история бронирований.');
   if (path === '/auth/login' && status === 401) return translate('Проверьте почту и пароль и попробуйте снова.');
   if (path === '/auth/password/reset-request' && status === 503) return translate('Восстановление по почте пока не настроено. Обратитесь в отель.');
   if (path === '/auth/password/change' && status === 400) return translate('Проверьте текущий пароль.');

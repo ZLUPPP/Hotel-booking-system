@@ -7,8 +7,22 @@ import {translate} from './i18n';
 
 const blank = {number: '', room_type: 'standard', capacity: '2', price_per_night: '', currency: 'KZT'};
 
-export function AdminRoomForm({room, onCancel, onSaved}) {
+export function AdminRoomForm({room, onCancel, onSaved, onDeleted}) {
   const [values, setValues] = useState(room ? {...room} : {...blank});
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  async function removeRoom() {
+    if (submitting.current) return;
+    submitting.current = true;
+    setBusy(true);
+    try {
+      await api(`/rooms/${room.id}`, {method: 'DELETE'});
+      onDeleted(room);
+    } catch (err) {
+      setError(err.message);
+      setBusy(false);
+      submitting.current = false;
+    }
+  }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const submitting = useRef(false);
@@ -60,6 +74,11 @@ export function AdminRoomForm({room, onCancel, onSaved}) {
         </div></fieldset>
         {room && <label className="check admin-publish-control"><input name="is_active" type="checkbox" checked={values.is_active} onChange={change} disabled={busy}/>{translate('Показывать в каталоге и разрешить бронирование')}</label>}
       </section>
+      {room && <div className="admin-create-actions">{confirmDelete ? <>
+        <strong>{translate('Удалить номер навсегда?')} № {room.number}</strong>
+        <button type="button" disabled={busy} onClick={() => setConfirmDelete(false)}>{translate('Отмена')}</button>
+        <button type="button" disabled={busy} onClick={removeRoom}>{translate('Подтвердить удаление')}</button>
+      </> : <button type="button" disabled={busy} onClick={() => setConfirmDelete(true)}>{translate('Удалить номер')}</button>}</div>}
       <Feedback error={error}/>
       <div className="admin-create-actions"><button type="button" disabled={busy} onClick={onCancel}>{translate('Отмена')}</button><button className="primary" disabled={busy} type="submit"><Icon name={room ? 'check' : 'plus'} size={18}/>{translate(busy ? 'Сохраняем…' : room ? 'Сохранить изменения' : 'Добавить номер')}</button></div>
     </form>

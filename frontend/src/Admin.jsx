@@ -44,7 +44,10 @@ function Rooms({onChanged}) {
     <div className="admin-page-heading"><div><span className="section-kicker">{translate('ВАШ ОТЕЛЬ ПОД КОНТРОЛЕМ')}</span><h1>{editor !== null ? editor.id ? `${translate('Номер')} ${editor.number}` : translate('Новый номер') : translate('Номерной фонд')}</h1><p>{translate(editor !== null ? 'Создайте пространство, в которое захочется вернуться.' : 'Место, где начинается гостеприимство.')}</p></div>{editor === null && <button className="primary" onClick={() => {setNotice(''); setEditor({});}} disabled={loading || Boolean(error)}><Icon name="plus" size={18}/>{translate('Добавить номер')}</button>}</div>
     {editor === null && <div className="admin-stats" aria-label={translate('Статистика номерного фонда')}>{[['bed', 'Всего номеров', rooms.length], ['check', 'В каталоге', active], ['eyeOff', 'Скрыто', rooms.length - active]].map(([icon, label, value]) => <div className="admin-stat" key={label}><span className="admin-stat-icon"><Icon name={icon} size={22}/></span><div><span>{translate(label)}</span><strong>{loading || error ? '—' : value}</strong></div></div>)}</div>}
     <Feedback error={error} notice={notice}/>
-    {editor !== null ? <AdminRoomForm key={editor.id || 'new'} room={editor.id ? editor : null} onCancel={() => setEditor(null)} onSaved={saved => {
+    {editor !== null ? <AdminRoomForm key={editor.id || 'new'} room={editor.id ? editor : null} onCancel={() => setEditor(null)} onDeleted={deleted => {
+      setRooms(current => current.filter(room => room.id !== deleted.id));
+      setEditor(null); setNotice(`${translate('Номер удалён')} · № ${deleted.number}`); onChanged();
+    }} onSaved={saved => {
       setRooms(current => [...current.filter(room => room.id !== saved.id), saved].sort((a, b) => a.number.localeCompare(b.number, 'ru', {numeric: true})));
       setNotice(editor.id ? `Номер ${saved.number}: изменения сохранены.` : `Номер ${saved.number} добавлен в каталог.`);
       setEditor(null); setSearch(''); setStatus('all'); setCategory(''); setPage(0); onChanged();

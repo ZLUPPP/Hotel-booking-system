@@ -100,3 +100,14 @@ async def update(room_id: UUID, body: RoomPatch, db: DB, admin: Admin):
                 .values(**changes).returning(*Rooms.c)))
     except asyncpg.UniqueViolationError:
         raise ApiError(409, 'room_number_taken', 'Room number already exists')
+
+
+@router.delete('/{room_id}')
+async def delete_room(room_id: UUID, db: DB, admin: Admin):
+    try:
+        deleted = await db.fetch_one(Rooms.delete().where(Rooms.c.id == room_id).returning(Rooms.c.id))
+    except (asyncpg.ForeignKeyViolationError, asyncpg.RestrictViolationError):
+        raise ApiError(409, 'room_has_bookings', 'Room has booking history')
+    if not deleted:
+        raise HTTPException(404, 'Room not found')
+    return {'id': deleted['id']}
