@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {RoomFilters} from './RoomFilters';
 import {StayPrice} from './StayPrice';
-import {dateLabel, Feedback, Icon, today} from './ui';
+import {dateLabel, kazakhMonthTitle, Feedback, Icon, today} from './ui';
 import {currentLanguage, translate} from './i18n';
 
 const weekdays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
@@ -27,6 +27,7 @@ function shiftDay(day, amount) {
 }
 
 function monthTitle(month) {
+  if (currentLanguage() === 'kk') return kazakhMonthTitle(asDate(month));
   const locale = {ru: 'ru-KZ', en: 'en-US', kk: 'kk-KZ'}[currentLanguage()];
   return new Intl.DateTimeFormat(locale, {month: 'long', timeZone: 'UTC'}).format(asDate(month)) + ' ' + month.slice(0, 4);
 }

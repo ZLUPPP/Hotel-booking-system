@@ -16,3 +16,6 @@ htmlcov/
 /docs/generate_behavioral_uml.py
 /output/pdf/
 /tmp/pdfs/
+
+/output/demo/
+/docs/diagrams/

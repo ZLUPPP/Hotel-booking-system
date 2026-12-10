@@ -19,7 +19,7 @@ export function RoomEditor({room, save, busy}) {
     {name: 'currency', label: 'Валюта', pattern: '[A-Z]{3}'},
   ];
 
-  return <details className="room-editor"><summary>{room ? 'Редактировать номер' : 'Добавить номер'}</summary>
+  return <details className="room-editor"><summary>{translate(room ? 'Редактировать номер' : 'Добавить номер')}</summary>
     <form className="editor" onSubmit={event => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget));
@@ -27,21 +27,21 @@ export function RoomEditor({room, save, busy}) {
       if (room) data.is_active = data.is_active === 'on';
       save(data);
     }}>
-      {fields.map(({name, label, ...attrs}) => <label key={name}>{label}
+      {fields.map(({name, label, ...attrs}) => <label key={name}>{translate(label)}
         <input name={name} {...attrs} required defaultValue={room?.[name] ?? (name === 'currency' ? 'KZT' : '')}/>
       </label>)}
-      {room && <label className="check"><input type="checkbox" name="is_active" defaultChecked={room.is_active}/>Номер активен</label>}
-      <button disabled={busy}>Сохранить номер</button>
+      {room && <label className="check"><input type="checkbox" name="is_active" defaultChecked={room.is_active}/>{translate("Номер активен")}</label>}
+      <button disabled={busy}>{translate("Сохранить номер")}</button>
     </form>
   </details>;
 }
 
 export function Pagination({page, pending, onPage}) {
   if (page.total <= page.limit && page.offset === 0) return null;
-  return <div className="pagination" aria-label="Страницы">
-    <button disabled={pending || page.offset === 0} onClick={() => onPage(Math.max(0, page.offset - page.limit))}>Назад</button>
-    <span>{page.offset + 1}–{Math.min(page.offset + page.limit, page.total)} из {page.total}</span>
-    <button disabled={pending || page.offset + page.limit >= page.total} onClick={() => onPage(page.offset + page.limit)}>Далее</button>
+  return <div className="pagination" aria-label={translate("Страницы")}>
+    <button disabled={pending || page.offset === 0} onClick={() => onPage(Math.max(0, page.offset - page.limit))}>{translate("Назад")}</button>
+    <span>{page.offset + 1}–{Math.min(page.offset + page.limit, page.total)} {translate("из")} {page.total}</span>
+    <button disabled={pending || page.offset + page.limit >= page.total} onClick={() => onPage(page.offset + page.limit)}>{translate("Далее")}</button>
   </div>;
 }
 
@@ -71,7 +71,7 @@ function HotelSections() {
     <section id="hotel" className="hotel-story">
       <div className="container story-layout">
         <figure className="story-photo">
-          <img src={image('lounge')} alt="Зал с обеденными столами и тёплым освещением" loading="lazy" width="1400" height="900"/>
+          <img src={image('lounge')} alt={translate("Зал с обеденными столами и тёплым освещением")} loading="lazy" width="1400" height="900"/>
         </figure>
         <div>
           <span className="section-kicker">{translate('Об отеле')}</span>
@@ -89,12 +89,12 @@ function HotelSections() {
       </div>
       <div className="experience-grid">
         <article>
-          <img src={image('breakfast')} alt="Горячий завтрак с тостом и томатами" loading="lazy" width="1100" height="720"/>
+          <img src={image('breakfast')} alt={translate("Горячий завтрак с тостом и томатами")} loading="lazy" width="1100" height="720"/>
           <h3>{translate('Утро за столом')}</h3>
           <p>{translate('Начните день с горячего завтрака и чашки кофе, прежде чем отправиться на прогулку или заняться делами.')}</p>
         </article>
         <article>
-          <img src={image('mountains')} alt="Лес и горные вершины" loading="lazy" width="1100" height="720"/>
+          <img src={image('mountains')} alt={translate("Лес и горные вершины")} loading="lazy" width="1100" height="720"/>
           <h3>{translate('Время в горах')}</h3>
           <p>{translate('Выделите день на предгорья Алматы. Возьмите удобную обувь, чтобы гулять дольше и останавливаться там, где открывается вид.')}</p>
         </article>
@@ -184,7 +184,7 @@ export function BookingDialog({draft, user, pending, error, close, confirm}) {
     );
   }
 
-  return <Modal title={roomType(room)} onClose={close}>
+  return <Modal title={translate(roomType(room))} onClose={close}>
     <p className="dialog-type">{translate('Номер')} {room.number}</p>
     <dl className="booking-summary">
       <div><dt>{translate('Заезд')}</dt><dd>{dateLabel(dates.check_in, true)}</dd></div>

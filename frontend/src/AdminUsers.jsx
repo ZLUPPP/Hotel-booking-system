@@ -95,7 +95,7 @@ export function AdminUsers({user}) {
     <Feedback notice={notice}/>
     {editor ? <UserForm key={editor.id} entry={editor} currentUser={user} onCancel={() => setEditor(null)} onSaved={updated => {
       setEditor(null);
-      setNotice(`Права пользователя «${updated.full_name}» сохранены.`);
+      setNotice({message: 'Права пользователя «{value}» сохранены.', value: updated.full_name});
       setLoading(true);
       setRevision(value => value + 1);
     }}/> : <section className="admin-inventory" aria-labelledby="users-title" aria-busy={loading}>
@@ -107,11 +107,11 @@ export function AdminUsers({user}) {
       </div>
       {loading ? <div className="admin-empty" role="status">{translate('Загружаем пользователей…')}</div> : error ? <div className="admin-empty"><Feedback error={error}/><button onClick={() => setRevision(value => value + 1)}>{translate('Попробовать снова')}</button></div> : page.items.length ? <>
         <div className="admin-table-wrap"><table className="admin-table admin-users-table"><thead><tr><th scope="col">{translate('Пользователь')}</th><th scope="col">{translate('Роль')}</th><th scope="col">{translate('Статус')}</th><th scope="col"><span className="sr-only">{translate('Действия')}</span></th></tr></thead><tbody>{page.items.map(entry => <tr key={entry.id}>
-          <td><div className="admin-user-cell"><span className="admin-avatar" aria-hidden="true">{entry.full_name.trim().slice(0, 1).toLocaleUpperCase('ru')}</span><div><strong>{entry.full_name}{entry.id === user.id && <small> · Вы</small>}</strong><span>{entry.email}</span></div></div></td>
+          <td><div className="admin-user-cell"><span className="admin-avatar" aria-hidden="true">{entry.full_name.trim().slice(0, 1).toLocaleUpperCase('ru')}</span><div><strong>{entry.full_name}{entry.id === user.id && <small> {translate("· Вы")}</small>}</strong><span>{entry.email}</span></div></div></td>
           <td>{translate(roles[entry.role] || entry.role)}</td><td><span className={`admin-badge ${entry.is_active ? '' : 'is-hidden'}`}><Icon name={entry.is_active ? 'check' : 'lock'} size={14}/>{translate(entry.is_active ? 'Активен' : 'Отключён')}</span></td>
           <td><button className="icon-button" aria-label={`${translate('Изменить права')}: ${entry.full_name}`} onClick={() => {setNotice(''); setEditor(entry);}}><Icon name="edit" size={18}/></button></td>
         </tr>)}</tbody></table></div>
-        <div className="admin-table-footer"><span>Показано {query.offset + 1}–{query.offset + page.items.length} из {page.total}</span><div><button className="icon-button" aria-label="Предыдущая страница пользователей" disabled={!query.offset} onClick={() => {setLoading(true); setQuery(current => ({...current, offset: current.offset - limit}));}}><Icon name="left" size={17}/></button><button className="icon-button" aria-label="Следующая страница пользователей" disabled={query.offset + limit >= page.total} onClick={() => {setLoading(true); setQuery(current => ({...current, offset: current.offset + limit}));}}><Icon name="right" size={17}/></button></div></div>
+        <div className="admin-table-footer"><span>{translate("Показано")} {query.offset + 1}–{query.offset + page.items.length} {translate("из")} {page.total}</span><div><button className="icon-button" aria-label={translate("Предыдущая страница пользователей")} disabled={!query.offset} onClick={() => {setLoading(true); setQuery(current => ({...current, offset: current.offset - limit}));}}><Icon name="left" size={17}/></button><button className="icon-button" aria-label={translate("Следующая страница пользователей")} disabled={query.offset + limit >= page.total} onClick={() => {setLoading(true); setQuery(current => ({...current, offset: current.offset + limit}));}}><Icon name="right" size={17}/></button></div></div>
       </> : <div className="admin-empty"><Icon name="guests" size={35}/><h3>{translate('Пользователи не найдены')}</h3><p>{translate('Попробуйте другое имя, почту или сбросьте фильтры.')}</p><button onClick={() => {setLoading(true); setQuery({...initialQuery});}}>{translate('Сбросить фильтры')}</button></div>}
     </section>}
   </>;

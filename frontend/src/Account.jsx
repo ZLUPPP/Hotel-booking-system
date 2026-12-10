@@ -34,14 +34,14 @@ export function Account({mode, switchMode, onSubmit, onForgotPassword, onResetPa
     try {
       if (flow === 'forgot') {
         const result = await onForgotPassword(String(data.get('email') || '').trim());
-        setLocalNotice(translate('Если аккаунт с такой почтой существует, инструкции отправлены.'));
+        setLocalNotice('Если аккаунт с такой почтой существует, инструкции отправлены.');
         setResetLink(result.reset_url || '');
       } else {
         const password = String(data.get('new_password') || '');
-        if (password !== String(data.get('confirm_password') || '')) throw new Error(translate('Новые пароли не совпадают.'));
+        if (password !== String(data.get('confirm_password') || '')) throw new Error('Новые пароли не совпадают.');
         await onResetPassword({token: recoveryToken, new_password: password});
         window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`);
-        setLocalNotice(translate('Пароль обновлён. Теперь войдите с новым паролем.'));
+        setLocalNotice('Пароль обновлён. Теперь войдите с новым паролем.');
         setFlow('auth'); setRecoveryToken(''); switchMode('login');
       }
     } catch (err) {setLocalError(err.message);}
@@ -51,7 +51,7 @@ export function Account({mode, switchMode, onSubmit, onForgotPassword, onResetPa
   return <main id="main" className="container auth-page">
     <div className="auth-card">
       <figure className="auth-photo">
-        <img src={image('room-suite')} alt="Гостиничный номер с тёплым освещением" width="900" height="700"/>
+        <img src={image('room-suite')} alt={translate("Гостиничный номер с тёплым освещением")} width="900" height="700"/>
         <figcaption><Icon name="mark" size={30}/><span>Qonaq Hotel</span></figcaption>
       </figure>
       <div className="auth-content">
@@ -66,7 +66,7 @@ export function Account({mode, switchMode, onSubmit, onForgotPassword, onResetPa
             register ? 'Управляйте бронированиями и сохраняйте детали поездок.' : 'Войдите, чтобы посмотреть свои бронирования.')}</p>
           {draft && <div className="auth-stay">
             <Icon name="calendar" size={20}/>
-            <div><strong>Номер {draft.room.number}</strong>
+            <div><strong>{translate("Номер")} {draft.room.number}</strong>
               <span>{dateLabel(draft.dates.check_in)} — {dateLabel(draft.dates.check_out)}</span></div>
           </div>}
           <Feedback error={error} notice={localNotice}/>

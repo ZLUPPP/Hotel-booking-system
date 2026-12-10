@@ -61,23 +61,34 @@ export const count = (number, one, few, many) => {
   if (lang === 'kk') return `${number} ${translate(one, lang)}`;
   return number + ' ' + ({one, few, many}[new Intl.PluralRules('ru').select(number)] ?? many);
 };
+export function capacityLabel(number) {
+  const lang = currentLanguage();
+  if (lang === 'kk') return `${number} қонаққа дейін`;
+  if (lang === 'en') return `Up to ${count(number, 'гость', 'гостя', 'гостей')}`;
+  return `До ${count(number, 'гостя', 'гостей', 'гостей')}`;
+}
 export const today = () => new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Qyzylorda', year: 'numeric', month: '2-digit', day: '2-digit'
 }).format(new Date());
+const kazakhMonths = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+export function kazakhMonthTitle(date) {
+  const month = kazakhMonths[date.getUTCMonth()];
+  return month[0].toUpperCase() + month.slice(1) + ' ' + date.getUTCFullYear();
+}
 export const dateLabel = (day, includeYear = false) => new Intl.DateTimeFormat({ru: 'ru-KZ', en: 'en-US', kk: 'kk-KZ'}[currentLanguage()] || 'ru-KZ', {
   day: 'numeric', month: 'long', year: includeYear ? 'numeric' : undefined, timeZone: 'UTC'
 }).format(new Date(day + 'T00:00:00Z'));
 export const stayLength = (start, end) => (Date.parse(end) - Date.parse(start)) / 86400000;
 
 export function Brand({onClick}) {
-  return <a className="brand" href="#top" onClick={onClick} aria-label="Qonaq, главная">
+  return <a className="brand" href="#top" onClick={onClick} aria-label={translate("Qonaq, главная")}>
     <Icon name="mark" size={30}/><span>Qonaq <small>hotel</small></span>
   </a>;
 }
 
 export function Feedback({error, notice}) {
   return <>{error && <p className="alert" role="alert">{translate(error)}</p>}
-    {notice && <p className="notice" role="status"><Icon name="check" size={17}/>{translate(notice)}</p>}</>;
+    {notice && <p className="notice" role="status"><Icon name="check" size={17}/>{typeof notice === 'string' ? translate(notice) : translate(notice.message).replace('{value}', () => notice.value)}</p>}</>;
 }
 
 export function Modal({title, onClose, className = '', children}) {
@@ -95,7 +106,7 @@ export function Modal({title, onClose, className = '', children}) {
   }}>
     <div className="dialog-heading">
       <h2 id="dialog-title">{title}</h2>
-      <button type="button" className="icon-button" onClick={onClose} aria-label="Закрыть"><Icon name="close"/></button>
+      <button type="button" className="icon-button" onClick={onClose} aria-label={translate("Закрыть")}><Icon name="close"/></button>
     </div>
     {children}
   </dialog>;

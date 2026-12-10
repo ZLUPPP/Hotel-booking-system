@@ -1,0 +1,13 @@
+.language-picker { flex: none; }
+.language-picker .custom-select-trigger {
+  padding: 0 8px;
+  gap: 5px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.language-badge { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.language-picker .custom-select-trigger[aria-expanded=true] { background: var(--moss); }
+.language-picker .custom-select-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

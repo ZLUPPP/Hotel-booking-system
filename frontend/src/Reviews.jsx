@@ -17,7 +17,7 @@ function Star({filled, size}) {
 
 export function Stars({value, size = 16}) {
   const rounded = Math.round(value);
-  return <span className="stars" role="img" aria-label={`Оценка ${value} из 5`}>
+  return <span className="stars" role="img" aria-label={`${translate('Оценка')} ${value} ${translate('из 5')}`}>
     {[1, 2, 3, 4, 5].map(number => <Star key={number} filled={number <= rounded} size={size}/>)}
   </span>;
 }
@@ -109,7 +109,7 @@ export function RoomRating({room}) {
   if (rating === null) return <p className="rating-line rating-none">{translate('Пока нет отзывов')}</p>;
   return <>
     <button type="button" className="rating-line rating-link" onClick={() => setOpen(true)}
-      aria-label={`Рейтинг ${rating.average.toFixed(1)} из 5, ${reviewsLabel(rating.count)}. Открыть отзывы`}>
+      aria-label={`${translate('Оценка')} ${rating.average.toFixed(1)} ${translate('из 5')}, ${reviewsLabel(rating.count)}. ${translate('Открыть отзывы')}`}>
       <Stars value={rating.average} size={15}/><strong>{rating.average.toFixed(1)}</strong><span>· {reviewsLabel(rating.count)}</span>
     </button>
     {open && <RoomReviewsModal room={room} onClose={() => setOpen(false)}/>}
@@ -157,19 +157,19 @@ export function ReviewFormModal({bookingId, roomType, roomNumber, review, onClos
             <input type="radio" name="rating" value={number} checked={rating === number}
               onChange={() => {setRating(number); setError('');}}/>
             <Star filled={number <= shown} size={34}/>
-            <span className="review-sr">{number} из 5</span>
+            <span className="review-sr">{number} {translate("из 5")}</span>
           </label>)}
         </div>
         <p className="rating-hint" aria-live="polite">{translate(ratingLabels[shown] || 'Нажмите на звезду')}</p>
       </fieldset>
-      <label className="review-comment">Комментарий <small>(необязательно)</small>
+      <label className="review-comment">{translate("Комментарий")} <small>{translate("(необязательно)")}</small>
         <textarea value={comment} maxLength={1000} rows={4} placeholder={translate('Что вам понравилось? Что можно улучшить?')}
           onChange={event => setComment(event.target.value)}/>
         <span className="review-counter">{comment.length} / 1000</span>
       </label>
       <Feedback error={error}/>
       <button className="primary dialog-confirm" disabled={pending}>
-        {pending ? 'Сохраняем…' : review ? 'Сохранить изменения' : 'Опубликовать отзыв'}
+        {translate(pending ? 'Сохраняем…' : review ? 'Сохранить изменения' : 'Опубликовать отзыв')}
       </button>
     </form>
   </Modal>;

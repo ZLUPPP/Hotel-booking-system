@@ -1,47 +1,32 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {createRoot} from 'react-dom/client';
 import {api, hasToken, setToken} from './api';
+import {Select} from './Select';
 import {Account} from './Account';
 import {Admin} from './Admin';
 import {Dashboard, emptyPage, pageSize} from './Dashboard';
 import {BookingDialog, Home} from './Home';
 import {roomSearchParams, stayQuery} from './roomSearch';
 import {Brand, Icon, today} from './ui';
-import {currentLanguage, languages, translate} from './i18n';
+import {currentLanguage, languages, setLanguage, subscribeLanguage, translate} from './i18n';
 import './style.css';
 import './hotel.css';
 import './interactions.css';
-import './language-flags.css';
+import './language-picker.css';
 
-const flags = {
-  ru: <>
-    <rect width="24" height="8" fill="#ffffff"/>
-    <rect y="8" width="24" height="8" fill="#0039a6"/>
-    <rect y="16" width="24" height="8" fill="#d52b1e"/>
-  </>,
-  en: <>
-    <rect width="24" height="24" fill="#012169"/>
-    <path d="M0 0l24 24M24 0L0 24" stroke="#ffffff" strokeWidth="4"/>
-    <path d="M0 0l24 24M24 0L0 24" stroke="#c8102e" strokeWidth="1.6"/>
-    <path d="M12 0v24M0 12h24" stroke="#ffffff" strokeWidth="6"/>
-    <path d="M12 0v24M0 12h24" stroke="#c8102e" strokeWidth="3.6"/>
-  </>,
-  kk: <>
-    <rect width="24" height="24" fill="#00afca"/>
-    <circle cx="12" cy="11" r="4" fill="#fec50c"/>
-    <circle cx="12" cy="11" r="5.8" fill="none" stroke="#fec50c" strokeWidth="1.2" strokeDasharray="1.2 1.4"/>
-    <path d="M7 19c3 1.3 7 1.3 10 0" stroke="#fec50c" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
-  </>,
-};
-
-function LanguageSwitch({value, onChange}) {
-  return <div className="language-flags" role="group" aria-label={translate('Язык')}>
-    {languages.map(language => <button key={language.value} type="button" className="flag-button"
-      aria-pressed={value === language.value} aria-label={language.label} title={language.label}
-      onClick={() => onChange(language.value)}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">{flags[language.value]}</svg>
-    </button>)}
-  </div>;
+function LanguageSwitch({value}) {
+  const badge = <span className="language-badge">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+    </svg>
+    {value.toUpperCase()}
+  </span>;
+  return <span className="language-picker">
+    <Select triggerLabel={badge} aria-label={translate('Язык') + ' · ' + languages.find(item => item.value === value).label}
+      value={value} onChange={event => setLanguage(event.target.value)}>
+      {languages.map(item => <option key={item.value} value={item.value} lang={item.value}>{item.label}</option>)}
+    </Select>
+  </span>;
 }
 
 function AccountMenu({user, pending, onProfile, onAdmin, onLogout}) {
@@ -76,6 +61,7 @@ function AccountMenu({user, pending, onProfile, onAdmin, onLogout}) {
 }
 
 function App() {
+  const language = useSyncExternalStore(subscribeLanguage, currentLanguage);
   const [, setDisplayVersion] = useState(0);
   const [favoriteIds, setFavoriteIds] = useState(() => {
     try { return JSON.parse(localStorage.getItem('qonaq.favorite-rooms') || '[]'); } catch { return []; }
@@ -104,12 +90,6 @@ function App() {
 
   function updateDisplaySettings() {
     setDisplayVersion(value => value + 1);
-  }
-
-  function changeLanguage(value) {
-    try { localStorage.setItem('qonaq.language', value); } catch {}
-    document.documentElement.lang = value;
-    updateDisplaySettings();
   }
 
   function toggleFavorite(roomId) {
@@ -175,8 +155,10 @@ function App() {
   }, [view]);
 
   useEffect(() => {
-    document.documentElement.lang = currentLanguage();
-  }, []);
+    document.documentElement.lang = language;
+    document.title = translate('Qonaq Hotel — бронирование номеров');
+    document.querySelector('meta[name="description"]').content = translate('Qonaq Hotel. Подберите номер по датам и числу гостей и забронируйте его онлайн.');
+  }, [language]);
 
   // Курс USD/KZT нужен всему сайту: его читает money() из ui.jsx.
   useEffect(() => {
@@ -369,7 +351,7 @@ function App() {
             <button className="header-account" disabled={pending || restoringSession} onClick={openAuth}>
               <Icon name="guests" size={18}/>{translate(restoringSession ? 'Аккаунт' : 'Войти')}
             </button>}
-          <LanguageSwitch value={currentLanguage()} onChange={changeLanguage}/>
+          <LanguageSwitch value={language}/>
           <a className="primary header-book" href="#search" onClick={goHome}>{translate('Забронировать')}</a>
         </div>
       </div>

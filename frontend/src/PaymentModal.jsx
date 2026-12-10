@@ -153,8 +153,8 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
     }
   }
 
-  const finalReceiptEmail = useCustomContact ? customEmail : (accountEmail || user?.email || 'email аккаунта');
-  const finalReceiptPhone = useCustomContact ? customPhone : (accountPhone || 'номер телефона аккаунта');
+  const finalReceiptEmail = useCustomContact ? customEmail : (accountEmail || user?.email || translate('email аккаунта'));
+  const finalReceiptPhone = useCustomContact ? customPhone : (accountPhone || translate('номер телефона аккаунта'));
 
   return (
     <Modal title={translate(paymentState === 'failed' ? 'Ошибка оплаты' : 'Оплата бронирования')} className="payment-dialog" onClose={onClose}>
@@ -164,7 +164,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
             <span className="payment-summary-title">{translate('К оплате:')}</span>
             <strong className="payment-summary-price">{money(booking.total_amount, booking.currency)}</strong>
           </div>
-          <span className="payment-booking-badge">Бронь #{booking.id.slice(0, 8)}</span>
+          <span className="payment-booking-badge">{translate("Бронь #")}{booking.id.slice(0, 8)}</span>
         </div>
 
         {/* Экран ошибки платежа */}
@@ -176,7 +176,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
               {translate(failureReason || 'Банк отклонил транзакцию. Деньги не были списаны.')}
             </p>
             <div className="payment-failed-info">
-              <span>{translate('Статус бронирования:')}</span> <strong>{translate('Ожидает оплаты')} (pending)</strong>
+              <span>{translate('Статус бронирования:')}</span> <strong>{translate('Ожидает оплаты')}</strong>
             </div>
             <div className="payment-actions">
               <button
@@ -279,7 +279,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
               </button>
             </div>
 
-            {clientError && <div className="payment-alert" role="alert">{clientError}</div>}
+            {clientError && <div className="payment-alert" role="alert">{translate(clientError)}</div>}
 
             {/* Блок отправки квитанции сразу на данные аккаунта */}
             <div className="payment-receipt-box">
@@ -357,7 +357,7 @@ export function PaymentModal({booking, user, onClose, onPay, busy}) {
                   <div className="card-mockup-bottom">
                     <div className="card-mockup-holder">
                       <small>{translate('Владелец')}</small>
-                      <span>{cardHolder || (user?.full_name ? user.full_name.toUpperCase() : 'CARDHOLDER NAME')}</span>
+                      <span>{cardHolder || (user?.full_name ? user.full_name.toUpperCase() : translate('Имя владельца карты'))}</span>
                     </div>
                     <div className="card-mockup-exp">
                       <small>{translate('Срок')}</small>

@@ -176,7 +176,7 @@ small { color: var(--muted); }
 .account-data-row > span:nth-child(2) { font-size: .9rem; overflow-wrap: anywhere; }
 .account-row-note { grid-column: 2; color: var(--muted); font-size: .82rem; line-height: 1.55; }
 .account-data-row > button { grid-column: 3; grid-row: 1 / span 2; }
-.account-data-row select { width: auto; min-width: 145px; }
+.account-data-row .custom-select { width: fit-content; min-width: min(145px, 100%); max-width: 100%; }
 .profile-panel-content > p { font-size: .9rem; }
 .profile-favorite-list, .traveler-list { width: 100%; border-top: 1px solid var(--line); }
 .profile-favorite-row, .traveler-list .profile-detail-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
@@ -221,7 +221,7 @@ small { color: var(--muted); }
 .payment-state { font-size: .78rem; font-weight: 800; }
 .payment-state.succeeded { color: #246b3b; }
 .payment-state.failed { color: #9a3b32; }
-.account-data-row select:disabled { opacity: .7; cursor: progress; }
+.account-data-row .custom-select-trigger:disabled { opacity: .7; cursor: progress; }
 
 .alert, .notice { display: flex; align-items: center; gap: 8px; padding: 12px 15px; margin-block: 13px; border-radius: 6px; font-size: .88rem; }
 .alert { background: #f7e4de; color: #782f25; }

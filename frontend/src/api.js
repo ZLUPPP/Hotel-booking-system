@@ -1,4 +1,3 @@
-import {translate} from './i18n';
 
 const base = import.meta.env.VITE_API_BASE_URL || '/api/v1';
 const tokenKey = 'qonaq.access-token';
@@ -24,11 +23,11 @@ export function setToken(value) {
 }
 
 function errorMessage(path, status, code) {
-  if (code === 'room_has_bookings') return translate('У номера есть история бронирований.');
-  if (path === '/auth/login' && status === 401) return translate('Проверьте почту и пароль и попробуйте снова.');
-  if (path === '/auth/password/reset-request' && status === 503) return translate('Восстановление по почте пока не настроено. Обратитесь в отель.');
-  if (path === '/auth/password/change' && status === 400) return translate('Проверьте текущий пароль.');
-  if (path === '/auth/password/reset' && status === 400) return translate('Ссылка восстановления недействительна или истекла.');
+  if (code === 'room_has_bookings') return 'У номера есть история бронирований.';
+  if (path === '/auth/login' && status === 401) return 'Проверьте почту и пароль и попробуйте снова.';
+  if (path === '/auth/password/reset-request' && status === 503) return 'Восстановление по почте пока не настроено. Обратитесь в отель.';
+  if (path === '/auth/password/change' && status === 400) return 'Проверьте текущий пароль.';
+  if (path === '/auth/password/reset' && status === 400) return 'Ссылка восстановления недействительна или истекла.';
   if (code === 'email_taken' || (path === '/auth/register' && code === 'data_conflict')) {
     return 'Аккаунт с такой почтой уже есть.';
   }
@@ -36,13 +35,13 @@ function errorMessage(path, status, code) {
   if (code === 'self_change_forbidden') return 'Нельзя изменить свою роль или отключить собственный аккаунт.';
   if (code === 'review_not_allowed') return 'Отзыв можно оставить только после завершённого проживания по подтверждённой брони.';
   if (code === 'room_unavailable') return 'Этот номер уже занят на выбранные даты. Закройте окно и обновите поиск.';
-  return translate({
+  return {
     401: 'Сессия закончилась. Войдите снова.',
     403: 'Для этого действия недостаточно прав.',
     404: 'Запись больше недоступна. Обновите страницу.',
     409: 'Данные изменились. Обновите список и повторите действие.',
     422: 'Проверьте введённые данные.',
-  }[status] || 'Не удалось выполнить запрос. Попробуйте ещё раз.');
+  }[status] || 'Не удалось выполнить запрос. Попробуйте ещё раз.';
 }
 
 export async function api(path, {method = 'GET', body, key, signal} = {}) {

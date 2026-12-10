@@ -5,8 +5,8 @@ import {Pagination} from './Home';
 import {BookingCard} from './BookingCard';
 import {PaymentModal} from './PaymentModal';
 import {MyReviews, ReviewFormModal} from './Reviews';
-import {Feedback, Icon, money} from './ui';
-import {currentLanguage, currencyPreference, languages, setDisplayCurrency, translate} from './i18n';
+import {count, Feedback, Icon, money} from './ui';
+import {currentLanguage, currencyPreference, languages, setLanguage, setDisplayCurrency, translate} from './i18n';
 
 export const pageSize = 12;
 export const emptyPage = {items: [], total: 0, offset: 0, limit: pageSize};
@@ -21,11 +21,11 @@ function UserEditor({user, busy, save}) {
     save({role: data.get('role'), is_active: data.has('active')});
   }}>
     <div><h2>{user.full_name}</h2><p>{user.email}</p></div>
-    <label>Роль<Select name="role" defaultValue={user.role}>
-      {Object.entries(roles).map(([role, label]) => <option key={role} value={role}>{label}</option>)}
+    <label>{translate("Роль")}<Select name="role" defaultValue={user.role}>
+      {Object.entries(roles).map(([role, label]) => <option key={role} value={role}>{translate(label)}</option>)}
     </Select></label>
-    <label className="check"><input type="checkbox" name="active" defaultChecked={user.is_active}/>Активен</label>
-    <button disabled={busy}>Сохранить</button>
+    <label className="check"><input type="checkbox" name="active" defaultChecked={user.is_active}/>{translate("Активен")}</label>
+    <button disabled={busy}>{translate("Сохранить")}</button>
   </form>;
 }
 
@@ -154,7 +154,7 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
           <label>{translate('Номер телефона')}<input name="phone" autoComplete="tel" type="tel" maxLength={32} defaultValue={user.phone || ''} placeholder="+7 …"/></label>
           <label>{translate('Дата рождения')}<input name="birth_date" type="date" autoComplete="bday" defaultValue={user.birth_date || ''}/></label>
           <label>{translate('Гражданство')}<input name="citizenship" autoComplete="country-name" maxLength={80} defaultValue={user.citizenship || ''} placeholder={translate('Например, Казахстан')}/></label>
-          <label>{translate('Пол')}<select name="gender" defaultValue={user.gender || ''}><option value="">{translate('Не указано')}</option><option value="female">{translate('Женский')}</option><option value="male">{translate('Мужской')}</option><option value="other">{translate('Другое')}</option><option value="prefer-not">{translate('Не хочу указывать')}</option></select></label>
+          <label>{translate('Пол')}<Select name="gender" defaultValue={user.gender || ''}><option value="">{translate('Не указано')}</option><option value="female">{translate('Женский')}</option><option value="male">{translate('Мужской')}</option><option value="other">{translate('Другое')}</option><option value="prefer-not">{translate('Не хочу указывать')}</option></Select></label>
           <label className="profile-address-field">{translate('Адрес')}<input name="address" autoComplete="street-address" maxLength={240} defaultValue={user.address || ''} placeholder={translate('Город, улица, дом')}/></label>
         </div>
         <small>{translate('Личные данные сохраняются в аккаунте и доступны после входа с другого устройства.')}</small>
@@ -184,10 +184,10 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
       {travelers.length > 0 && <div className="traveler-list">{travelers.map(person => <div className="profile-detail-row" key={person.id}><strong>{person.name}</strong><button type="button" className="text-button" onClick={() => updateTravelers(travelers.filter(item => item.id !== person.id))}>{translate('Удалить')}</button></div>)}</div>}
       <small>{translate('Список хранится в этом браузере.')}</small></>;
     if (key === 'preferences') return <div className="account-data-list">
-      <div className="account-data-row"><strong>{translate('Гостей по умолчанию')}</strong><span><select aria-label={translate('Гостей по умолчанию')} value={defaultGuests} onChange={event => {setDefaultGuests(event.target.value); localStorage.setItem('qonaq.default-guests', event.target.value);}}>{[1,2,3,4,5,6].map(value => <option key={value} value={value}>{value} {translate(value === 1 ? 'гость' : 'гостя')}</option>)}</select></span><span className="account-row-note">{translate('Сохраняется в этом браузере.')}</span></div>
-      <div className="account-data-row"><strong>{translate('Отображать цены в')}</strong><span><select aria-label={translate('Отображать цены в')} value={currencyPreference()} disabled={!exchangeRate} onChange={event => {setDisplayCurrency(event.target.value); onDisplaySettingsChange?.();}}><option value="KZT">{translate('Тенге (KZT)')}</option><option value="USD">{translate('Доллары США (USD)')}</option></select></span><span className="account-row-note">{translate('При выборе USD стоимость брони и оплаты не меняется — пересчитывается только отображение.')}</span></div>
-      <div className="account-data-row"><strong>{translate('Язык')}</strong><span><select aria-label={translate('Язык')} value={currentLanguage()} onChange={event => {localStorage.setItem('qonaq.language', event.target.value); document.documentElement.lang = event.target.value; onDisplaySettingsChange?.();}}>{languages.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></span><span className="account-row-note">{translate('Язык интерфейса сайта.')}</span></div>
-      <div className="account-data-row"><strong>{translate('Курс валюты')}</strong><span>{exchangeRate ? `${translate('1 USD ≈')} ${Number(exchangeRate.rate).toLocaleString({ru:'ru-KZ',en:'en-US',kk:'kk-KZ'}[currentLanguage()])} ${translate('тенге')}` : rateError ? translate('Не удалось загрузить курс валют. Показываем исходные цены.') : translate('Загружаем…')}</span>{exchangeRate?.date && <span className="account-row-note">{translate('Обновлено')}: {exchangeRate.date} · National Bank of Kazakhstan</span>}</div>
+      <div className="account-data-row"><strong>{translate('Гостей по умолчанию')}</strong><span><Select aria-label={translate('Гостей по умолчанию')} value={defaultGuests} onChange={event => {setDefaultGuests(event.target.value); localStorage.setItem('qonaq.default-guests', event.target.value);}}>{[1,2,3,4,5,6].map(value => <option key={value} value={value}>{count(value, 'гость', 'гостя', 'гостей')}</option>)}</Select></span><span className="account-row-note">{translate('Сохраняется в этом браузере.')}</span></div>
+      <div className="account-data-row"><strong>{translate('Отображать цены в')}</strong><span><Select aria-label={translate('Отображать цены в')} value={currencyPreference()} disabled={!exchangeRate} onChange={event => {setDisplayCurrency(event.target.value); onDisplaySettingsChange?.();}}><option value="KZT">{translate('Тенге (KZT)')}</option><option value="USD">{translate('Доллары США (USD)')}</option></Select></span><span className="account-row-note">{translate('При выборе USD стоимость брони и оплаты не меняется — пересчитывается только отображение.')}</span></div>
+      <div className="account-data-row"><strong>{translate('Язык')}</strong><span><Select aria-label={translate('Язык')} value={currentLanguage()} onChange={event => {setLanguage(event.target.value);}}>{languages.map(item => <option key={item.value} value={item.value} lang={item.value}>{item.label}</option>)}</Select></span><span className="account-row-note">{translate('Язык интерфейса сайта.')}</span></div>
+      <div className="account-data-row"><strong>{translate('Курс валюты')}</strong><span>{exchangeRate ? `${translate('1 USD ≈')} ${Number(exchangeRate.rate).toLocaleString({ru:'ru-KZ',en:'en-US',kk:'kk-KZ'}[currentLanguage()])} ${translate('тенге')}` : rateError ? translate('Не удалось загрузить курс валют. Показываем исходные цены.') : translate('Загружаем…')}</span>{exchangeRate?.date && <span className="account-row-note">{translate('Обновлено')}: {exchangeRate.date} · {translate('Национальный банк Казахстана')}</span>}</div>
     </div>;
     if (key === 'payments') return <div className="account-data-list">
       <p className="payment-privacy-note">{translate('Сведения о платежах по вашим бронированиям. Номер карты не сохраняется.')}</p>
@@ -308,7 +308,7 @@ export function Dashboard({view, user, updateUser, created, goHome, onBookings, 
           <p>{translate('Гость Qonaq Hotel')} <span className="profile-member"><Icon name="check" size={14}/>{translate('Аккаунт активен')}</span></p></div>
       </div>
       <div className="account-center">
-        <aside className="panel profile-sidebar" aria-label="Настройки аккаунта">
+        <aside className="panel profile-sidebar" aria-label={translate("Настройки аккаунта")}>
           <section className="profile-menu-group"><h2>{translate('Мои путешествия')}</h2>
             {profileRow('trips', 'Поездки и бронирования', 'briefcase')}
             {profileRow('favorites', 'Избранное', 'heart')}

@@ -1,11 +1,12 @@
 import React, {Children, useEffect, useId, useLayoutEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
+import {translate} from './i18n';
 import {Icon} from './ui';
 import './select.css';
 
-export function Select({children, value, defaultValue, onChange, name, disabled, autoFocus, ...props}) {
+export function Select({children, value, defaultValue, onChange, name, disabled, autoFocus, triggerLabel, ...props}) {
   const options = Children.toArray(children).filter(Boolean).map(option => ({
-    value: String(option.props.value ?? option.props.children), label: option.props.children, disabled: option.props.disabled,
+    value: String(option.props.value ?? option.props.children), label: option.props.children, lang: option.props.lang, disabled: option.props.disabled,
   }));
   const [local, setLocal] = useState(defaultValue ?? options[0]?.value ?? '');
   const selected = String(value ?? local);
@@ -102,11 +103,11 @@ export function Select({children, value, defaultValue, onChange, name, disabled,
       disabled={disabled} aria-expanded={open} aria-haspopup="listbox" aria-controls={open ? id : undefined}
       aria-activedescendant={open && active >= 0 ? `${id}-${active}` : undefined}
       onKeyDown={keyDown} onClick={() => open ? close() : show()}>
-      <span>{options[selectedIndex]?.label ?? 'Выберите значение'}</span><Icon name="down" size={16}/>
+      <span>{triggerLabel ?? options[selectedIndex]?.label ?? translate('Выберите значение')}</span><Icon name="down" size={16}/>
     </button>
-    {open && position && createPortal(<div ref={menu} id={id} role="listbox" aria-label={props['aria-label'] || 'Варианты выбора'}
+    {open && position && createPortal(<div ref={menu} id={id} role="listbox" aria-label={props['aria-label'] || translate('Варианты выбора')}
       className="custom-select-menu" style={position} onMouseDown={event => event.preventDefault()}>
-      {options.map((option, index) => <div id={`${id}-${index}`} key={option.value} role="option" aria-selected={selected === option.value}
+      {options.map((option, index) => <div id={`${id}-${index}`} key={option.value} role="option" lang={option.lang} aria-selected={selected === option.value}
         aria-disabled={option.disabled || undefined} className="custom-select-option" data-index={index} data-highlighted={active === index || undefined}
         onPointerMove={() => {if (!option.disabled) setActive(index);}} onClick={() => choose(index)}>
         <span>{option.label}</span>{selected === option.value && <Icon name="check" size={16}/>}

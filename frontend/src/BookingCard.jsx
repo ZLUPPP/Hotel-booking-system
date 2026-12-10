@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {detailsFor} from './roomDetails';
-import {count, dateLabel, Icon, image, money, stayLength, today} from './ui';
+import {capacityLabel, count, dateLabel, kazakhMonthTitle, Icon, image, money, stayLength, today} from './ui';
 import {Stars} from './Reviews';
 import {extraTitle} from './extras';
 import {currentLanguage, translate} from './i18n';
@@ -20,7 +20,7 @@ function StayCalendar({start, end}) {
   last.setUTCMonth(last.getUTCMonth() + 1, 0);
   const days = last.getUTCDate();
   const rows = Math.ceil((firstColumn + days) / 7);
-  const title = months().format(date);
+  const title = currentLanguage() === 'kk' ? kazakhMonthTitle(date) : months().format(date);
   const multiple = start.slice(0, 7) !== end.slice(0, 7);
 
   function move(step) {
@@ -33,14 +33,14 @@ function StayCalendar({start, end}) {
     <div className="booking-calendar-heading">
       <h3 aria-live="polite">{title}</h3>
       {multiple && <div className="booking-month-controls">
-        <button type="button" className="icon-button" aria-label="Предыдущий месяц брони"
+        <button type="button" className="icon-button" aria-label={translate("Предыдущий месяц брони")}
           disabled={month <= start.slice(0, 7)} onClick={() => move(-1)}><Icon name="left" size={15}/></button>
-        <button type="button" className="icon-button" aria-label="Следующий месяц брони"
+        <button type="button" className="icon-button" aria-label={translate("Следующий месяц брони")}
           disabled={month >= end.slice(0, 7)} onClick={() => move(1)}><Icon name="right" size={15}/></button>
       </div>}
     </div>
     <table aria-label={title}>
-      <thead><tr>{weekdays.map(([short, full]) => <th key={short} scope="col" aria-label={full}>{short}</th>)}</tr></thead>
+      <thead><tr>{weekdays.map(([short, full]) => <th key={short} scope="col" aria-label={translate(full)}>{translate(short)}</th>)}</tr></thead>
       <tbody>{Array.from({length: rows}, (_, row) => <tr key={row}>
         {Array.from({length: 7}, (_, column) => {
           const day = row * 7 + column - firstColumn + 1;
@@ -56,7 +56,7 @@ function StayCalendar({start, end}) {
           return <td key={column} data-night={occupied || undefined} data-stay={inStay || undefined}
             data-first={first || undefined} data-last={last || undefined}
             data-arrival={arrival || undefined} data-departure={departure || undefined}
-            aria-label={edge ? `${dateLabel(iso)}, ${edge}` : undefined}>
+            aria-label={edge ? `${dateLabel(iso)}, ${translate(edge)}` : undefined}>
             <span>{day}</span>
           </td>;
         })}
@@ -75,12 +75,12 @@ export function BookingCard({booking: b, user, busy, onCancel, onPay, onHistory,
     <div className="booking-card-body">
       <div className="booking-room-details">
         <div className="booking-image">
-          <img src={image(photo)} alt={`Пример интерьера категории «${title}»`} loading="lazy"/>
+          <img src={image(photo)} alt={`${translate('Пример интерьера категории')} «${translate(title)}»`} loading="lazy"/>
           <span className={'status ' + b.status}>{translate(bookingStatus[b.status] || b.status)}</span>
         </div>
         <div className="booking-room-heading">
           <div><p>{translate('Номер')} {b.room_number}</p><h2>{translate(title)}</h2></div>
-          <span><Icon name="guests" size={16}/> {translate('До')} {count(b.room_capacity, 'гостя', 'гостей', 'гостей')}</span>
+          <span><Icon name="guests" size={16}/> {capacityLabel(b.room_capacity)}</span>
         </div>
         {description && <p className="booking-description">{translate(description)}</p>}
         <dl className="booking-facts">
@@ -99,7 +99,7 @@ export function BookingCard({booking: b, user, busy, onCancel, onPay, onHistory,
         <div className="booking-amount">
           <span>{translate('Стоимость проживания')}</span>
           <strong>{money(b.total_amount, b.currency)}</strong>
-          <small>Бронь № {b.id}</small>
+          <small>{translate("Бронь №")} {b.id}</small>
         </div>
       </div>
     </div>

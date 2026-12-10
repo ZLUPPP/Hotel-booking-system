@@ -1,10 +1,10 @@
 import React, {useState, useEffect} from 'react';
 import {detailsFor, specsFor} from './roomDetails';
-import {count, Icon, image, Modal, money} from './ui';
+import {capacityLabel, Icon, image, Modal, money} from './ui';
 import {RoomRating} from './Reviews';
 import {RoomEditor} from './Home';
 import {api} from './api';
-import {translate} from './i18n';
+import {currentLanguage, translate} from './i18n';
 import './room-card.css';
 
 const amenityPresets = {
@@ -63,7 +63,7 @@ function getNextFortnightDays() {
     const d = new Date(current);
     d.setDate(current.getDate() + i);
     const iso = d.toISOString().slice(0, 10);
-    const dayName = d.toLocaleDateString('ru', {weekday: 'short'});
+    const dayName = d.toLocaleDateString(currentLanguage(), {weekday: 'short'});
     const dayNumber = d.getDate();
     days.push({iso, dayName, dayNumber});
   }
@@ -191,12 +191,12 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
             }
           }
         }}
-        aria-label={`Номер ${room.number}: ${title}. Нажмите, чтобы открыть подробности`}
+        aria-label={`${translate('Номер')} ${room.number}: ${translate(title)}. ${translate('Открыть подробности')}`}
       >
         <div className="room-photo room-card-photo">
           <img
             src={image(photo)}
-            alt={`Пример интерьера категории «${title}»`}
+            alt={`${translate('Пример интерьера категории')} «${translate(title)}»`}
             loading="lazy"
             width="900"
             height="600"
@@ -279,7 +279,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
           <div className="room-info room-card-info">
             <span className="room-card-number">{translate('Номер')} {room.number}</span>
             <span className="room-card-capacity">
-              <Icon name="guests" size={16} /> {translate('До')} {count(room.capacity, 'гостя', 'гостей', 'гостей')}
+              <Icon name="guests" size={16} /> {capacityLabel(room.capacity)}
             </span>
           </div>
 
@@ -334,7 +334,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
               <div className="room-gallery-main">
                 <img
                   src={image(gallery[activePhotoIdx].src)}
-                  alt={gallery[activePhotoIdx].label}
+                  alt={translate(gallery[activePhotoIdx].label)}
                 />
                 {gallery.length > 1 && (
                   <>
@@ -342,7 +342,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
                       type="button"
                       className="room-gallery-nav-btn room-gallery-nav-prev"
                       onClick={handlePrevPhoto}
-                      aria-label="Предыдущее фото"
+                      aria-label={translate("Предыдущее фото")}
                     >
                       <Icon name="left" size={18} />
                     </button>
@@ -350,14 +350,14 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
                       type="button"
                       className="room-gallery-nav-btn room-gallery-nav-next"
                       onClick={handleNextPhoto}
-                      aria-label="Следующее фото"
+                      aria-label={translate("Следующее фото")}
                     >
                       <Icon name="right" size={18} />
                     </button>
                   </>
                 )}
                 <span className="room-gallery-caption">
-                  {gallery[activePhotoIdx].label} ({activePhotoIdx + 1} из {gallery.length})
+                  {translate(gallery[activePhotoIdx].label)} ({activePhotoIdx + 1} {translate("из")} {gallery.length})
                 </span>
               </div>
 
@@ -369,9 +369,9 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
                       type="button"
                       className={`room-gallery-thumb ${index === activePhotoIdx ? 'is-active' : ''}`}
                       onClick={() => setActivePhotoIdx(index)}
-                      aria-label={item.label}
+                      aria-label={translate(item.label)}
                     >
-                      <img src={image(item.src)} alt={item.label} />
+                      <img src={image(item.src)} alt={translate(item.label)} />
                     </button>
                   ))}
                 </div>
@@ -384,7 +384,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
             <div className="room-modal-specs">
               <div className="room-modal-spec">
                 <span className="room-modal-spec-label">{translate('Площадь')}</span>
-                <span className="room-modal-spec-val">{specs.area}</span>
+                <span className="room-modal-spec-val">{translate(specs.area)}</span>
               </div>
               <div className="room-modal-spec">
                 <span className="room-modal-spec-label">{translate('Спальные места')}</span>
@@ -397,7 +397,7 @@ export function RoomCard({room, searched, selectRoom, saveRoom, pending}) {
               <div className="room-modal-spec">
                 <span className="room-modal-spec-label">{translate('Вместимость')}</span>
                 <span className="room-modal-spec-val">
-                  {translate('До')} {count(room.capacity, 'гостя', 'гостей', 'гостей')}
+                  {capacityLabel(room.capacity)}
                 </span>
               </div>
             </div>
